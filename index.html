@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="My Duty ERP — attendance, overtime and payroll management.">
+<title>Attendance App | My Duty ERP</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#172438;--line:#26364d;--text:#eef5ff;--muted:#9aabc1;--teal:#38d6bd;--blue:#7bb7ff;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 90% -10%,#173b4a 0%,transparent 55%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 15px;background:var(--teal);color:#06211e;font-weight:750}.wrap{max-width:1080px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#38d6bd,#7bb7ff);display:grid;place-items:center;color:#071b22;font-weight:900;font-size:18px}.brand h1{font-size:18px;margin:0}.brand p,.muted{color:var(--muted);margin:3px 0 0;font-size:12px}.pill{border:1px solid #725d30;color:#ffd78a;border-radius:99px;padding:7px 10px;font-size:11px}.hero{padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#172b3b,#142033);margin-bottom:16px}.hero h2{margin:0 0 7px;font-size:25px}.hero p{color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.card,.section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:8px}.section{margin-top:14px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.section h3{margin:0;font-size:16px}.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}.tabs button{white-space:nowrap;background:var(--panel2);color:var(--muted);border:1px solid var(--line);padding:9px 13px}.tabs button.active{background:#173d40;color:var(--teal);border-color:#286c66}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}.name{font-weight:700}.tag{font-size:11px;border-radius:99px;padding:5px 8px;background:#183c37;color:var(--teal)}.empty{padding:22px;text-align:center;color:var(--muted)}.notice{font-size:12px;line-height:1.6;color:#ffd78a;background:#302819;border:1px solid #66502b;padding:12px;border-radius:12px;margin-top:14px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{display:block;color:var(--muted);font-size:12px}input,select{width:100%;margin-top:6px;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0d1726;color:var(--text)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#49252b;color:#ffc0c0}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 0}@media(max-width:600px){.wrap{padding:14px}.stats{gap:8px}.card{padding:12px}.stat strong{font-size:21px}.hero h2{font-size:22px}.formgrid{grid-template-columns:1fr}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">MD</div><div><h1>My Duty ERP</h1><p>Attendance · Overtime · Salary</p></div></div><span class="pill">DEMO PREVIEW</span></header>
+<main>
+<section class="hero"><h2>Good day 👋</h2><p>Your workforce overview, all in one place.</p></section>
+<div class="stats">
+<div class="card stat"><small>Total workers</small><strong id="workerCount">0</strong></div>
+<div class="card stat"><small>Present today</small><strong id="presentCount">0</strong></div>
+<div class="card stat"><small>Overtime hours</small><strong id="overtimeCount">0</strong></div>
+</div>
+<nav class="tabs" aria-label="Main sections">
+<button class="active" data-tab="overview">Overview</button><button data-tab="workers">Workers</button><button data-tab="attendance">Attendance</button><button data-tab="payroll">Payroll</button><button data-tab="settings">Settings</button>
+</nav>
+<section class="section" id="overview"><div class="section-head"><h3>Today’s activity</h3><span class="muted" id="today"></span></div><div class="empty">Your dashboard is ready. Connect the secure database to start using real records.</div></section>
+<section class="section hidden" id="workers"><div class="section-head"><h3>Workers</h3><button id="showAdd">+ Add worker</button></div><div id="workerList" class="empty">No workers added in this preview.</div><form id="workerForm" class="hidden"><div class="formgrid"><label>Worker name<input id="workerName" required maxlength="70" autocomplete="off"></label><label>Worker ID<input id="workerId" required maxlength="30" autocomplete="off"></label></div><div class="actions"><button type="submit">Add to preview</button><button type="button" class="secondary" id="cancelAdd">Cancel</button></div></form></section>
+<section class="section hidden" id="attendance"><div class="section-head"><h3>Attendance</h3></div><p class="muted">Check-in, check-out, leave and overtime will be enabled after secure sign-in and database setup.</p></section>
+<section class="section hidden" id="payroll"><div class="section-head"><h3>Payroll</h3></div><p class="muted">Salary, deductions and overtime rates will be configured by the administrator.</p></section>
+<section class="section hidden" id="settings"><div class="section-head"><h3>Admin settings</h3></div><p class="muted">Base salary, duty hours and overtime rate will be controlled by the administrator.</p></section>
+<div class="notice"><strong>Preview only:</strong> This first screen does not save real employee data and is not ready for payroll use. Secure login and database permissions must be set up before workers can access private records.</div>
+</main><footer>My Duty ERP · Independent project · Built for mobile</footer>
+</div>
+<script>
+const tabs=[...document.querySelectorAll('[data-tab]')];
+tabs.forEach(btn=>btn.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('main .section').forEach(s=>s.classList.toggle('hidden',s.id!==btn.dataset.tab));}));
+document.getElementById('today').textContent=new Intl.DateTimeFormat(undefined,{dateStyle:'medium'}).format(new Date());
+const form=document.getElementById('workerForm'),list=document.getElementById('workerList');let workers=[];
+document.getElementById('showAdd').addEventListener('click',()=>form.classList.remove('hidden'));
+document.getElementById('cancelAdd').addEventListener('click',()=>{form.reset();form.classList.add('hidden')});
+form.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('workerName').value.trim(),id=document.getElementById('workerId').value.trim();if(!name||!id)return;if(workers.some(w=>w.id.toLowerCase()===id.toLowerCase())){alert('Worker ID already exists in this preview.');return;}workers.push({name,id});render();form.reset();form.classList.add('hidden')});
+function render(){document.getElementById('workerCount').textContent=workers.length;list.className=workers.length?'':'empty';list.replaceChildren();if(!workers.length){list.textContent='No workers added in this preview.';return;}workers.forEach(w=>{const row=document.createElement('div');row.className='row';const n=document.createElement('span');n.className='name';n.textContent=w.name+' · '+w.id;const tag=document.createElement('span');tag.className='tag';tag.textContent='Preview only';row.append(n,tag);list.append(row);});}
+</script>
+</body>
+</html>
