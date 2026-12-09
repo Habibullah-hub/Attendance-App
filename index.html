@@ -31,7 +31,7 @@ const SUPABASE_KEY="sb_publishable_ITQVNjHh003w6bvJ4hgrHw_0elMJH-D";
 const db=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 let user=null,isAdmin=false,employees=[],myEmployee=null,selectedMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1),monthAttendance=[],monthOvertime=[];
-const today=new Date().toISOString().slice(0,10);
+const now=new Date();const today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
 $("attDate").value=today;$("otDate").value=today;$("rateDate").value=today;
 function msg(id,text,ok=false){$(id).textContent=text;$(id).className=ok?"success":"error"}
 function safe(el,text){el.textContent=text??""}
@@ -48,7 +48,7 @@ $("workersN").textContent=isAdmin?employees.length:"1";
 for(const id of ["attEmployee","otEmployee","rateEmployee"]){$(id).replaceChildren();employees.forEach(e=>{const o=document.createElement("option");o.value=e.id;o.textContent=e.display_name;$(id).append(o)})}
 if(!isAdmin){$("workersN").textContent="—";$("workersN").parentElement.querySelector("small").textContent="میرا اکاؤنٹ"}
 renderWorkers();
-const y=selectedMonth.getFullYear(),m=selectedMonth.getMonth();const start=y+"-"+String(m+1).padStart(2,"0")+"-01";const end=new Date(y,m+1,0).toISOString().slice(0,10);
+const y=selectedMonth.getFullYear(),m=selectedMonth.getMonth();const start=y+"-"+String(m+1).padStart(2,"0")+"-01";const lastDay=new Date(y,m+1,0).getDate();const end=y+"-"+String(m+1).padStart(2,"0")+"-"+String(lastDay).padStart(2,"0");
 let a=db.from("attendance").select("employee_id,work_date,status").gte("work_date",start).lte("work_date",end);let o=db.from("overtime").select("employee_id,work_date,hours").gte("work_date",start).lte("work_date",end);let rates=db.from("pay_rates").select("employee_id,effective_from,duty_hours,daily_salary,overtime_rate").lte("effective_from",end).order("effective_from",{ascending:false});
 const [ar,or,rr]=await Promise.all([a, o, rates]);if(ar.error||or.error||rr.error){msg("appMsg",[ar.error,or.error,rr.error].filter(Boolean).map(x=>x.message).join(" | "));return}
 const ats=ar.data||[],ots=or.data||[],rs=rr.data||[];monthAttendance=ats;monthOvertime=ots;const present=ats.filter(x=>x.status==="present").length;const ot=ots.reduce((s,x)=>s+Number(x.hours),0);$("presentN").textContent=present;$("otN").textContent=ot.toFixed(2);renderCalendar(ats,ots);
