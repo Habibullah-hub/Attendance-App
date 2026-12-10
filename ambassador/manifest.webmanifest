@@ -1,0 +1,13 @@
+{
+  "name": "SYK AI Human Ambassador",
+  "short_name": "SYK Ambassador",
+  "description": "SYK Global ERP digital ambassador",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07111d",
+  "theme_color": "#07111d",
+  "lang": "ur",
+  "dir": "rtl"
+}
