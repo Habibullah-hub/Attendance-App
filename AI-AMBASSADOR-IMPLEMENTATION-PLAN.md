@@ -35,3 +35,13 @@
 
 ## Current status
 Preview page and three isolated Edge Functions are deployed. Feedback table and RLS are created. Existing ERP business tables and the company-member AI gateway were not modified as part of this Ambassador work. This is not yet a production release: live provider/browser testing and abuse-control hardening remain.
+
+
+## Supreme PWA preview update
+- Added a same-origin PWA manifest and service-worker routes to the `syk-ai-ambassador-app` Edge Function.
+- Service worker caches only the Ambassador HTML shell for best-effort offline reopening; it never caches chat or advice submissions.
+- Online/offline state is displayed in the page.
+- Verify Android installation and offline reopening on a real device before any production release.
+- Live preview: https://niwbglycphcieilbjnpa.supabase.co/functions/v1/syk-ai-ambassador-app
+- Asset routes: `?asset=manifest` and `?asset=sw`.
+- Still not production-grade: persistent rate limiting, provider spending caps, retention/deletion workflow, email notifications, and real-time avatar lip-sync are outstanding.
