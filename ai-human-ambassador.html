@@ -2,7 +2,7 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111d">
+<meta name="theme-color" content="#07111d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="?asset=manifest">
 <title>SYK AI Human Ambassador — Preview</title>
 <style>
 :root{color-scheme:dark;--bg:#07111d;--panel:#102236;--line:#29485e;--text:#eef8ff;--muted:#a8bdce;--cyan:#5de7dc;--violet:#9a8cff}
@@ -63,4 +63,6 @@ $('mic').onclick=()=>{if(recognition)try{recognition.start()}catch(e){}};
 function readAdvice(){try{return JSON.parse(localStorage.getItem(advKey)||'[]')}catch(e){return []}}
 $('saveAdvice').onclick=async()=>{const a=$('advice').value.trim();if(a.length<5){$('feedbackMsg').textContent='کم از کم 5 حروف کا مشورہ لکھیں۔';return}const btn=$('saveAdvice');btn.disabled=true;$('feedbackMsg').textContent='محفوظ طریقے سے بھیجا جا رہا ہے…';try{const r=await fetch('https://niwbglycphcieilbjnpa.supabase.co/functions/v1/syk-ai-ambassador-advice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('person').value.trim(),message:a})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'مشورہ نہیں بھیجا جا سکا۔');$('advice').value='';$('feedbackMsg').textContent='شکریہ! آپ کا مشورہ مالک کے لیے محفوظ ہو گیا ہے۔'}catch(e){const rows=readAdvice();rows.push({name:$('person').value.trim(),advice:a,createdAt:new Date().toISOString()});try{localStorage.setItem(advKey,JSON.stringify(rows));$('feedbackMsg').textContent='سرور سے رابطہ نہیں ہوا؛ مشورہ صرف اسی فون میں محفوظ ہوا۔ ('+(e.message||'')+')'}catch(_){$('feedbackMsg').textContent=e.message||'مشورہ محفوظ نہیں ہو سکا۔'}}finally{btn.disabled=false}};
 $('exportAdvice').onclick=()=>{const rows=readAdvice();if(!rows.length){$('feedbackMsg').textContent='ابھی کوئی مشورہ محفوظ نہیں۔';return}const blob=new Blob([JSON.stringify(rows,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='syk-ambassador-advice.json';a.click();URL.revokeObjectURL(url);$('feedbackMsg').textContent='رپورٹ تیار ہوگئی۔'};
+if('serviceWorker' in navigator && location.protocol==='https:'){navigator.serviceWorker.register(location.pathname+'?asset=sw',{scope:location.pathname}).catch(()=>{});}
+window.addEventListener('online',()=>{$('status').textContent='انٹرنیٹ دستیاب ہے'});window.addEventListener('offline',()=>{$('status').textContent='آف لائن — محفوظ شدہ صفحہ'});
 </script></body></html>
