@@ -26,13 +26,17 @@ Configure these secrets in Supabase Edge Function secrets before enabling the ch
 
 Until the provider key and exact origin are configured, the endpoint deliberately returns a clear configuration error. AI usage is not free by default; set provider spending limits and monitor usage. Do not promise unlimited AI.
 
-## Security findings requiring owner action
+## Security findings and completed hardening
 
 Latest Supabase security advisor check (2026-12-10):
 
-1. `public.syk_is_super_admin()` was reviewed and EXECUTE was revoked from PUBLIC, anon, and authenticated; only service_role can execute it now. A privilege check confirmed the result. Recheck dependent admin flows before release.
+1. `public.syk_is_super_admin()` was reviewed and EXECUTE was revoked from PUBLIC, anon, and authenticated; only service_role can execute it now. A privilege check confirmed the result. Recheck dependent legacy admin flows before release.
 2. Leaked-password protection is disabled. Enable it in Supabase Auth password security settings.
-3. `private.erp_admins` has RLS enabled without policies. This is intentional only if access is exclusively through a tightly controlled server-side function; verify all grants and function call paths.
+3. `private.erp_admins` has RLS enabled without policies. The private schema is not usable by anon; no direct non-postgres table grants were found in the earlier grant check. Keep it private and verify server-side function paths.
+4. A live privilege check found default broad `anon` grants on public ERP tables/views. All privileges were revoked from `anon` on every public `erp_%` table/view. A follow-up check confirmed anon SELECT is false for all ERP relations while authenticated SELECT remains available for the app's RLS policies.
+5. The finance summary view `erp_finance_summary` is configured with `security_invoker=true`, so underlying finance-table RLS applies to the caller.
+
+The `private` helper functions used by RLS are SECURITY DEFINER with fixed search paths; authenticated access to the membership/role predicates is required by the policies. Trigger-only helpers are not ordinary callable endpoints. Do not expose the `private` schema in the API's exposed schemas.
 
 Do not disable RLS or expose service-role credentials to silence warnings.
 
@@ -41,7 +45,7 @@ Do not disable RLS or expose service-role credentials to silence warnings.
 - Configure `AI_API_KEY` and exact `ERP_ALLOWED_ORIGIN` in Supabase Edge Function secrets; until then the chat intentionally reports that AI is not configured.
 - Add durable per-user AI rate limiting and usage accounting before enabling paid/public usage.
 - End-to-end test login, company isolation, every role, attendance, payroll, stock, invoices and leave approval on Android.
-- Add durable per-user AI rate limiting/usage accounting and audit trails for sensitive writes.
+- Add audit trails for sensitive writes.
 - Complete English/Urdu/Arabic translation QA and accessibility checks.
 - Add jurisdiction-specific tax, e-invoice, VAT and payroll rules only after selecting each target country; these are not universal.
 - Add purchasing, POS, payment reconciliation, recurring invoices, exports and advanced reports.
