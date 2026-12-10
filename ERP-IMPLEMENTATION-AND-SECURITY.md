@@ -30,7 +30,7 @@ Until the provider key and exact origin are configured, the endpoint deliberatel
 
 Latest Supabase security advisor check (2026-12-10):
 
-1. `public.syk_is_super_admin()` is SECURITY DEFINER and executable by authenticated users. It currently returns only a boolean from the private admin table, but its exposure should be reviewed; preserve admin checks when changing it.
+1. `public.syk_is_super_admin()` was reviewed and EXECUTE was revoked from PUBLIC, anon, and authenticated; only service_role can execute it now. A privilege check confirmed the result. Recheck dependent admin flows before release.
 2. Leaked-password protection is disabled. Enable it in Supabase Auth password security settings.
 3. `private.erp_admins` has RLS enabled without policies. This is intentional only if access is exclusively through a tightly controlled server-side function; verify all grants and function call paths.
 
@@ -41,7 +41,7 @@ Do not disable RLS or expose service-role credentials to silence warnings.
 - Configure `AI_API_KEY` and exact `ERP_ALLOWED_ORIGIN` in Supabase Edge Function secrets; until then the chat intentionally reports that AI is not configured.
 - Add durable per-user AI rate limiting and usage accounting before enabling paid/public usage.
 - End-to-end test login, company isolation, every role, attendance, payroll, stock, invoices and leave approval on Android.
-- Add rate limiting/usage accounting for AI and audit trails for sensitive writes.
+- Add durable per-user AI rate limiting/usage accounting and audit trails for sensitive writes.
 - Complete English/Urdu/Arabic translation QA and accessibility checks.
 - Add jurisdiction-specific tax, e-invoice, VAT and payroll rules only after selecting each target country; these are not universal.
 - Add purchasing, POS, payment reconciliation, recurring invoices, exports and advanced reports.
