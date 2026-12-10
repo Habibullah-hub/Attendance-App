@@ -67,23 +67,23 @@ body{background:radial-gradient(700px 440px at 95% 0%,#0d4144 0%,transparent 58%
 
 <section class="panel hidden" id="erp">
  <div class="section-heading"><div><span class="eyebrow">BUSINESS WORKSPACE</span><h3>SYK ERP · All in One</h3></div><span class="pill">LIVE MODULES</span></div>
- <p class="erp-note">اپنی کمپنی بنائیں یا اپنی موجودہ کمپنی منتخب کریں۔ ہر کمپنی کا ڈیٹا الگ اور محفوظ ہے۔</p>
+ <p class="erp-note" data-i18n="erpWorkspaceDesc">اپنی کمپنی بنائیں یا اپنی موجودہ کمپنی منتخب کریں۔ ہر کمپنی کا ڈیٹا الگ اور محفوظ ہے۔</p>
  <div class="erp-form">
-  <label>فعال کمپنی<select id="erpCompanySelect"><option value="">کمپنی منتخب کریں</option></select></label>
-  <label>نئی کمپنی کا نام<input id="erpCompanyName" maxlength="160" placeholder="مثلاً میری کمپنی"></label>
-  <label>ملک / خطہ<select id="erpCountry"><option value="SA">Saudi Arabia</option><option value="PK">Pakistan</option><option value="AE">United Arab Emirates</option><option value="QA">Qatar</option><option value="KW">Kuwait</option><option value="BH">Bahrain</option><option value="OM">Oman</option><option value="IN">India</option><option value="BD">Bangladesh</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="CA">Canada</option><option value="AU">Australia</option><option value="DE">Germany</option><option value="FR">France</option><option value="TR">Türkiye</option><option value="MY">Malaysia</option><option value="ID">Indonesia</option><option value="NG">Nigeria</option><option value="ZA">South Africa</option><option value="EG">Egypt</option><option value="JP">Japan</option><option value="CN">China</option><option value="BR">Brazil</option><option value="OTHER">Other country</option></select></label>
-  <label>کرنسی<select id="erpCurrency"><option value="SAR">SAR · Saudi Riyal</option><option value="PKR">PKR · Pakistani Rupee</option><option value="AED">AED · UAE Dirham</option><option value="QAR">QAR · Qatari Riyal</option><option value="KWD">KWD · Kuwaiti Dinar</option><option value="BHD">BHD · Bahraini Dinar</option><option value="OMR">OMR · Omani Rial</option><option value="INR">INR · Indian Rupee</option><option value="BDT">BDT · Bangladeshi Taka</option><option value="USD">USD · US Dollar</option><option value="GBP">GBP · Pound Sterling</option><option value="EUR">EUR · Euro</option><option value="CAD">CAD · Canadian Dollar</option><option value="AUD">AUD · Australian Dollar</option><option value="TRY">TRY · Turkish Lira</option><option value="MYR">MYR · Malaysian Ringgit</option><option value="IDR">IDR · Indonesian Rupiah</option><option value="NGN">NGN · Nigerian Naira</option><option value="ZAR">ZAR · South African Rand</option><option value="EGP">EGP · Egyptian Pound</option><option value="JPY">JPY · Japanese Yen</option><option value="CNY">CNY · Chinese Yuan</option><option value="BRL">BRL · Brazilian Real</option><option value="CHF">CHF · Swiss Franc</option><option value="SGD">SGD · Singapore Dollar</option><option value="MXN">MXN · Mexican Peso</option></select></label>
-  <label>ٹائم زون<input id="erpTimezone" maxlength="80" placeholder="مثلاً Asia/Riyadh"></label>
-  <label>کمپنی کی بنیادی زبان<select id="erpLocale"><option value="en">English</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="fr">Français</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="id">Bahasa Indonesia</option><option value="ps">پښتو</option><option value="fa">فارسی</option></select></label>
-  <button id="erpCreateCompany" type="button">＋ کمپنی بنائیں</button><p id="erpCompanyMsg" class="erp-note" aria-live="polite"></p>
+  <label><span data-i18n="erpActiveCompany">فعال کمپنی</span><select id="erpCompanySelect"><option value="">کمپنی منتخب کریں</option></select></label>
+  <label><span data-i18n="erpNewCompany">نئی کمپنی کا نام</span><input id="erpCompanyName" maxlength="160" placeholder="مثلاً میری کمپنی"></label>
+  <label><span data-i18n="erpCountry">ملک / خطہ</span><select id="erpCountry"><option value="SA">Saudi Arabia</option><option value="PK">Pakistan</option><option value="AE">United Arab Emirates</option><option value="QA">Qatar</option><option value="KW">Kuwait</option><option value="BH">Bahrain</option><option value="OM">Oman</option><option value="IN">India</option><option value="BD">Bangladesh</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="CA">Canada</option><option value="AU">Australia</option><option value="DE">Germany</option><option value="FR">France</option><option value="TR">Türkiye</option><option value="MY">Malaysia</option><option value="ID">Indonesia</option><option value="NG">Nigeria</option><option value="ZA">South Africa</option><option value="EG">Egypt</option><option value="JP">Japan</option><option value="CN">China</option><option value="BR">Brazil</option><option value="OTHER">Other country</option></select></label>
+  <label><span data-i18n="erpCurrency">کرنسی</span><select id="erpCurrency"><option value="SAR">SAR · Saudi Riyal</option><option value="PKR">PKR · Pakistani Rupee</option><option value="AED">AED · UAE Dirham</option><option value="QAR">QAR · Qatari Riyal</option><option value="KWD">KWD · Kuwaiti Dinar</option><option value="BHD">BHD · Bahraini Dinar</option><option value="OMR">OMR · Omani Rial</option><option value="INR">INR · Indian Rupee</option><option value="BDT">BDT · Bangladeshi Taka</option><option value="USD">USD · US Dollar</option><option value="GBP">GBP · Pound Sterling</option><option value="EUR">EUR · Euro</option><option value="CAD">CAD · Canadian Dollar</option><option value="AUD">AUD · Australian Dollar</option><option value="TRY">TRY · Turkish Lira</option><option value="MYR">MYR · Malaysian Ringgit</option><option value="IDR">IDR · Indonesian Rupiah</option><option value="NGN">NGN · Nigerian Naira</option><option value="ZAR">ZAR · South African Rand</option><option value="EGP">EGP · Egyptian Pound</option><option value="JPY">JPY · Japanese Yen</option><option value="CNY">CNY · Chinese Yuan</option><option value="BRL">BRL · Brazilian Real</option><option value="CHF">CHF · Swiss Franc</option><option value="SGD">SGD · Singapore Dollar</option><option value="MXN">MXN · Mexican Peso</option></select></label>
+  <label><span data-i18n="erpTimezone">ٹائم زون</span><input id="erpTimezone" maxlength="80" placeholder="مثلاً Asia/Riyadh"></label>
+  <label><span data-i18n="erpBaseLanguage">کمپنی کی بنیادی زبان</span><select id="erpLocale"><option value="en">English</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="fr">Français</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="id">Bahasa Indonesia</option><option value="ps">پښتو</option><option value="fa">فارسی</option></select></label>
+  <button id="erpCreateCompany" type="button" data-i18n="erpCreateCompany">＋ کمپنی بنائیں</button><p id="erpCompanyMsg" class="erp-note" aria-live="polite"></p>
  </div>
  <div class="erp-launcher">
-  <button class="erp-tile" data-tab="hr"><span class="ico">👥</span><strong>HR & Workforce</strong><small>ملازمین · حاضری · چھٹیاں · شیڈول</small></button>
-  <button class="erp-tile" data-tab="finance"><span class="ico">💳</span><strong>Finance</strong><small>آمدنی · اخراجات · لین دین</small></button>
-  <button class="erp-tile" data-tab="inventory"><span class="ico">📦</span><strong>Inventory</strong><small>پروڈکٹس · اسٹاک</small></button>
-  <button class="erp-tile" data-tab="sales"><span class="ico">🧾</span><strong>Sales & CRM</strong><small>کسٹمرز · سپلائرز · انوائس</small></button>
-  <button class="erp-tile" data-tab="branches"><span class="ico">🏢</span><strong>Companies</strong><small>کمپنیاں · ٹیم · کردار</small></button>
-  <button class="erp-tile" data-tab="assistant"><span class="ico">🤖</span><strong>AI Assistant</strong><small>کاروباری رپورٹس · سوالات</small></button>
+  <button class="erp-tile" data-tab="hr"><span class="ico">👥</span><strong data-i18n="erpHr">HR & Workforce</strong><small data-i18n="erpHrDesc">ملازمین · حاضری · چھٹیاں · شیڈول</small></button>
+  <button class="erp-tile" data-tab="finance"><span class="ico">💳</span><strong data-i18n="erpFinance">Finance</strong><small data-i18n="erpFinanceDesc">آمدنی · اخراجات · لین دین</small></button>
+  <button class="erp-tile" data-tab="inventory"><span class="ico">📦</span><strong data-i18n="erpInventory">Inventory</strong><small data-i18n="erpInventoryDesc">پروڈکٹس · اسٹاک</small></button>
+  <button class="erp-tile" data-tab="sales"><span class="ico">🧾</span><strong data-i18n="erpSales">Sales & CRM</strong><small data-i18n="erpSalesDesc">کسٹمرز · سپلائرز · انوائس</small></button>
+  <button class="erp-tile" data-tab="branches"><span class="ico">🏢</span><strong data-i18n="erpCompanies">Companies & Branches</strong><small>کمپنیاں · ٹیم · کردار</small></button>
+  <button class="erp-tile" data-tab="assistant"><span class="ico">🤖</span><strong data-i18n="erpAI">AI Assistant</strong><small>کاروباری رپورٹس · سوالات</small></button>
  </div>
  <div class="erp-preview"><strong>موجودہ Attendance نظام</strong><div class="erp-preview-grid" style="margin-top:10px"><div class="erp-preview-stat"><b>✓</b><small>Login & OTP</small></div><div class="erp-preview-stat"><b>✓</b><small>Workers & Groups</small></div><div class="erp-preview-stat"><b>✓</b><small>Attendance & Calendar</small></div><div class="erp-preview-stat"><b>✓</b><small>Overtime & Payroll</small></div></div></div>
 </section>
@@ -118,7 +118,76 @@ const $=id=>document.getElementById(id);
 if(localStorage.getItem("syk-duty-language-version")!=="3"){localStorage.setItem("syk-duty-language","en");localStorage.setItem("syk-duty-language-version","3");}
 let lang=localStorage.getItem("syk-duty-language")||"en";
 const L={
-"brandTag":"Smart Attendance • Calendar • Payroll","exportPayroll":"Export payroll CSV","temporaryPassword":"Temporary password (12+ characters)","tempPassNote":"Give this temporary password to the worker privately. They must change it in Settings after first login.","createWorker":"Create worker account","groupScope":"Active group / View group","createGroup":"Create separate group + admin","changePassword":"Change password","newPassword":"New password (8+ characters)","confirmPassword":"Confirm new password","updatePassword":"Update password","secureAccess":"LIVE WORKFORCE • SECURE ACCESS","myActions":"My Actions","schedule":"Schedule","leaveCalendar":"Leave & calendar","myOvertime":"My overtime","myPay":"My pay details","myAttendance":"My attendance","workPresence":"Work Presence","seeAll":"See all ↗","loginTitle":"Secure sign in","loginDesc":"Sign in with your account. Workers can only view their own records.","email":"Email","password":"Password","login":"Sign in","logout":"Log out","welcome":"Welcome to SYK Duty","roleAdmin":"Super Admin — Full management access","roleWorker":"Worker account — Own records only","workers":"Total workers","myAccount":"My account","presentMonth":"Present this month","otHours":"Overtime hours","dashboard":"Dashboard","workerTab":"Workers","attendanceTab":"Attendance","overtimeTab":"Overtime","payroll":"Payroll","homeTitle":"Monthly overview","workerTitle":"Worker management","addWorkerTitle":"Add new worker","fullName":"Full name","invite":"Send invitation","newWorker":"+ Add worker","calendar":"Attendance calendar","monthView":"MONTH VIEW","allWorkers":"All workers","myRecords":"My records","pdf":"PDF / Print","present":"Present","absent":"Absent","holiday":"Holiday","totalRecords":"Total records","holidays":"Holidays","rate":"Attendance rate","totalOt":"Total overtime","enterAttendance":"Enter attendance","worker":"Worker","date":"Date","status":"Status","save":"Save","noAttendance":"No attendance yet.","overtimeTitle":"Overtime","hours":"Hours","saveOt":"Save overtime","noOt":"No overtime yet.","payTitle":"Monthly payroll estimate","payDesc":"Present days × daily salary + overtime hours × overtime rate.","rateTitle":"Set pay rate","dutyHours":"Duty hours","dailySalary":"Daily salary","otRate":"Overtime rate / hour","effective":"Effective date","saveRate":"Save rate","security":"Security: Your account only displays records permitted by the database. Verify records before issuing final payroll.","appFresh":"Data is up to date.","loading":"Loading records…","rateMissing":"Rate not set","records":"records","presentDays":"present days","otHoursLabel":"overtime hours","active":"Active","inactive":"Inactive","noWorkers":"No worker records yet","noPayroll":"No payroll records yet","workerName":"Worker","connected":"LIVE DATA","commandCenter":"WORKSPACE","live":"LIVE","monthOverview":"Monthly attendance overview","viewCalendar":"View calendar ↗","insights":"INSIGHTS","analytics":"Workforce analytics","noAnalytics":"No records available for this period.","quickActions":"QUICK ACTIONS","markAttendance":"Mark attendance","reportsPayroll":"Payroll & reports","presentToday":"Present today","overtimeToday":"Overtime today","estimatedPayroll":"Estimated payroll","settings":"Settings","settingsDesc":"Language, security and application information.","language":"Language","securityTitle":"Account security","databasePolicy":"Database-enforced access","settingsNote":"Your account can only access records allowed by your role.","openOvertime":"Open overtime records","presentToday":"Present today","overtimeToday":"Overtime today","estimatedPayroll":"Estimated payroll*","realDataNote":"Live figures from database records. Payroll is an estimate using available rates.","personalDataNote":"These figures show your own records only.","csv":"Export CSV","notes":"Notes (optional)","presentToday":"Present today","overtimeToday":"Overtime today","estimatedPayroll":"Estimated payroll*","realDataNote":"Live figures from database records. Payroll is an estimate using available rates.","personalDataNote":"These figures show your own records only."
+"brandTag":"Smart Attendance • Calendar • Payroll","exportPayroll":"Export payroll CSV","temporaryPassword":"Temporary password (12+ characters)","tempPassNote":"Give this temporary password to the worker privately. They must change it in Settings after first login.","createWorker":"Create worker account","groupScope":"Active group / View group","createGroup":"Create separate group + admin","changePassword":"Change password","newPassword":"New password (8+ characters)","confirmPassword":"Confirm new password","updatePassword":"Update password","secureAccess":"LIVE WORKFORCE • SECURE ACCESS","myActions":"My Actions","schedule":"Schedule","leaveCalendar":"Leave & calendar","myOvertime":"My overtime","myPay":"My pay details","myAttendance":"My attendance","workPresence":"Work Presence","seeAll":"See all ↗","loginTitle":"Secure sign in","loginDesc":"Sign in with your account. Workers can only view their own records.","email":"Email","password":"Password","login":"Sign in","logout":"Log out","welcome":"Welcome to SYK Duty","roleAdmin":"Super Admin — Full management access","roleWorker":"Worker account — Own records only","workers":"Total workers","myAccount":"My account","presentMonth":"Present this month","otHours":"Overtime hours","dashboard":"Dashboard","workerTab":"Workers","attendanceTab":"Attendance","overtimeTab":"Overtime","payroll":"Payroll","homeTitle":"Monthly overview","workerTitle":"Worker management","addWorkerTitle":"Add new worker","fullName":"Full name","invite":"Send invitation","newWorker":"+ Add worker","calendar":"Attendance calendar","monthView":"MONTH VIEW","allWorkers":"All workers","myRecords":"My records","pdf":"PDF / Print","present":"Present","absent":"Absent","holiday":"Holiday","totalRecords":"Total records","holidays":"Holidays","rate":"Attendance rate","totalOt":"Total overtime","enterAttendance":"Enter attendance","worker":"Worker","date":"Date","status":"Status","save":"Save","noAttendance":"No attendance yet.","overtimeTitle":"Overtime","hours":"Hours","saveOt":"Save overtime","noOt":"No overtime yet.","payTitle":"Monthly payroll estimate","payDesc":"Present days × daily salary + overtime hours × overtime rate.","rateTitle":"Set pay rate","dutyHours":"Duty hours","dailySalary":"Daily salary","otRate":"Overtime rate / hour","effective":"Effective date","saveRate":"Save rate","security":"Security: Your account only displays records permitted by the database. Verify records before issuing final payroll.","appFresh":"Data is up to date.","loading":"Loading records…","rateMissing":"Rate not set","records":"records","presentDays":"present days","otHoursLabel":"overtime hours","active":"Active","inactive":"Inactive","noWorkers":"No worker records yet","noPayroll":"No payroll records yet","workerName":"Worker","connected":"LIVE DATA","commandCenter":"WORKSPACE","live":"LIVE","monthOverview":"Monthly attendance overview","viewCalendar":"View calendar ↗","insights":"INSIGHTS","analytics":"Workforce analytics","noAnalytics":"No records available for this period.","quickActions":"QUICK ACTIONS","markAttendance":"Mark attendance","reportsPayroll":"Payroll & reports","presentToday":"Present today","overtimeToday":"Overtime today","estimatedPayroll":"Estimated payroll","settings":"Settings","settingsDesc":"Language, security and application information.","language":"Language","securityTitle":"Account security","databasePolicy":"Database-enforced access","settingsNote":"Your account can only access records allowed by your role.","openOvertime":"Open overtime records","presentToday":"Present today","overtimeToday":"Overtime today","estimatedPayroll":"Estimated payroll*","realDataNote":"Live figures from database records. Payroll is an estimate using available rates.","personalDataNote":"These figures show your own records only.","csv":"Export CSV","notes":"Notes (optional)","presentToday":"Present today","overtimeToday":"Overtime today","estimatedPayroll":"Estimated payroll*","realDataNote":"Live figures from database records. Payroll is an estimate using available rates.","personalDataNote":"These figures show your own records only.",
+"erpWorkspace":"Business workspace",
+"erpWorkspaceDesc":"Manage your company, teams and business records in one secure workspace.",
+"erpActiveCompany":"Active company",
+"erpNewCompany":"New company name",
+"erpCountry":"Country / region",
+"erpCurrency":"Company currency",
+"erpTimezone":"Time zone",
+"erpBaseLanguage":"Company language",
+"erpCreateCompany":"Create company",
+"erpHr":"HR & Workforce",
+"erpHrDesc":"Employees · attendance · leave · shifts",
+"erpFinance":"Finance & Accounting",
+"erpFinanceDesc":"Income · expenses · transactions",
+"erpInventory":"Inventory & Warehouse",
+"erpInventoryDesc":"Products · stock",
+"erpSales":"Sales & CRM",
+"erpSalesDesc":"Customers · suppliers · invoices",
+"erpCompanies":"Companies & Branches",
+"erpCompaniesDesc":"Companies · teams · roles",
+"erpAI":"AI Assistant",
+"erpAIDesc":"Business reports · insights",
+"erpLeaveRequest":"Leave request",
+"erpLeaveType":"Leave type",
+"erpLeaveStart":"Start date",
+"erpLeaveEnd":"End date",
+"erpLeaveReason":"Reason",
+"erpSendLeave":"Submit leave request",
+"erpSchedule":"Create work schedule",
+"erpEmployee":"Employee",
+"erpDate":"Date",
+"erpShift":"Shift name",
+"erpStart":"Start time",
+"erpEnd":"End time",
+"erpSaveSchedule":"Save schedule",
+"erpFinanceTitle":"Finance & Accounting",
+"erpTransactionType":"Transaction type",
+"erpCategory":"Category",
+"erpAmount":"Amount",
+"erpDescription":"Description",
+"erpSaveTransaction":"Save transaction",
+"erpProductName":"Product name",
+"erpSku":"SKU / code",
+"erpUnit":"Unit",
+"erpPurchasePrice":"Purchase price",
+"erpSalePrice":"Sale price",
+"erpOpeningQty":"Opening quantity",
+"erpSaveProduct":"Save product and stock",
+"erpCustomerName":"Customer name",
+"erpPhone":"Phone",
+"erpEmail":"Email",
+"erpAddress":"Address",
+"erpSaveCustomer":"Save customer",
+"erpSupplier":"Add supplier",
+"erpSupplierName":"Supplier name",
+"erpSaveSupplier":"Save supplier",
+"erpBranch":"Add branch",
+"erpBranchName":"Branch name",
+"erpBranchCode":"Branch code",
+"erpBranchAddress":"Address",
+"erpSaveBranch":"Save branch",
+"erpInvoice":"New sales invoice",
+"erpInvoiceCustomer":"Customer",
+"erpInvoiceNo":"Invoice number",
+"erpInvoiceItem":"Description",
+"erpQuantity":"Quantity",
+"erpUnitPrice":"Unit price",
+"erpTax":"Tax amount",
+"erpIssueInvoice":"Issue invoice",
+"erpAiNote":"AI service is not connected yet. No generated answers are shown as real data."
 };
 const dictionaries={
 ar:{"brandTag":"الحضور الذكي • التقويم • الرواتب","loginTitle":"تسجيل دخول آمن","loginDesc":"سجّل الدخول. يمكن للعامل رؤية سجلاته فقط.","email":"البريد الإلكتروني","password":"كلمة المرور","login":"تسجيل الدخول","logout":"تسجيل الخروج","welcome":"مرحباً بك في SYK Duty","roleAdmin":"المسؤول الرئيسي — صلاحية الإدارة الكاملة","roleWorker":"حساب العامل — سجلاته فقط","workers":"إجمالي العمال","myAccount":"حسابي","presentMonth":"الحضور هذا الشهر","otHours":"ساعات إضافية","dashboard":"لوحة التحكم","workerTab":"العمال","attendanceTab":"الحضور","overtimeTab":"العمل الإضافي","payroll":"الرواتب","homeTitle":"ملخص الشهر","workerTitle":"إدارة العمال","addWorkerTitle":"إضافة عامل","fullName":"الاسم الكامل","invite":"إرسال دعوة","newWorker":"+ إضافة عامل","calendar":"تقويم الحضور","monthView":"عرض شهري","allWorkers":"كل العمال","myRecords":"سجلاتي","pdf":"PDF / طباعة","present":"حاضر","absent":"غائب","holiday":"إجازة","totalRecords":"إجمالي السجلات","holidays":"الإجازات","rate":"نسبة الحضور","totalOt":"إجمالي الوقت الإضافي","enterAttendance":"تسجيل الحضور","worker":"العامل","date":"التاريخ","status":"الحالة","save":"حفظ","noAttendance":"لا توجد سجلات حضور بعد.","overtimeTitle":"العمل الإضافي","hours":"الساعات","saveOt":"حفظ الوقت الإضافي","noOt":"لا توجد ساعات إضافية.","payTitle":"تقدير الراتب الشهري","payDesc":"أيام الحضور × الأجر اليومي + الساعات الإضافية × سعر الساعة.","rateTitle":"تحديد الأجر","dutyHours":"ساعات العمل","dailySalary":"الأجر اليومي","otRate":"سعر الساعة الإضافية","effective":"تاريخ السريان","saveRate":"حفظ الأجر","security":"الأمان: يعرض حسابك السجلات المسموح بها فقط."},
