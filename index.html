@@ -81,10 +81,10 @@ body{background:radial-gradient(700px 440px at 95% 0%,#0d4144 0%,transparent 58%
  </div>
  <div class="erp-launcher">
   <button class="erp-tile" data-tab="hr"><span class="ico">👥</span><strong data-i18n="erpHr">HR & Workforce</strong><small data-i18n="erpHrDesc">ملازمین · حاضری · چھٹیاں · شیڈول</small></button>
-  <button class="erp-tile" data-tab="finance"><span class="ico">💳</span><strong data-i18n="erpFinance">Finance</strong><small data-i18n="erpFinanceDesc">آمدنی · اخراجات · لین دین</small></button>
-  <button class="erp-tile" data-tab="inventory"><span class="ico">📦</span><strong data-i18n="erpInventory">Inventory</strong><small data-i18n="erpInventoryDesc">پروڈکٹس · اسٹاک</small></button>
-  <button class="erp-tile" data-tab="sales"><span class="ico">🧾</span><strong data-i18n="erpSales">Sales & CRM</strong><small data-i18n="erpSalesDesc">کسٹمرز · سپلائرز · انوائس</small></button>
-  <button class="erp-tile" data-tab="branches"><span class="ico">🏢</span><strong data-i18n="erpCompanies">Companies & Branches</strong><small>کمپنیاں · ٹیم · کردار</small></button>
+  <button id="erpFinanceTile" class="erp-tile" data-tab="finance"><span class="ico">💳</span><strong data-i18n="erpFinance">Finance</strong><small data-i18n="erpFinanceDesc">آمدنی · اخراجات · لین دین</small></button>
+  <button id="erpInventoryTile" class="erp-tile" data-tab="inventory"><span class="ico">📦</span><strong data-i18n="erpInventory">Inventory</strong><small data-i18n="erpInventoryDesc">پروڈکٹس · اسٹاک</small></button>
+  <button id="erpSalesTile" class="erp-tile" data-tab="sales"><span class="ico">🧾</span><strong data-i18n="erpSales">Sales & CRM</strong><small data-i18n="erpSalesDesc">کسٹمرز · سپلائرز · انوائس</small></button>
+  <button id="erpBranchesTile" class="erp-tile" data-tab="branches"><span class="ico">🏢</span><strong data-i18n="erpCompanies">Companies & Branches</strong><small>کمپنیاں · ٹیم · کردار</small></button>
   <button class="erp-tile" data-tab="assistant"><span class="ico">🤖</span><strong data-i18n="erpAI">AI Assistant</strong><small>کاروباری رپورٹس · سوالات</small></button>
  </div>
  <div class="erp-preview"><strong>موجودہ Attendance نظام</strong><div class="erp-preview-grid" style="margin-top:10px"><div class="erp-preview-stat"><b>✓</b><small>Login & OTP</small></div><div class="erp-preview-stat"><b>✓</b><small>Workers & Groups</small></div><div class="erp-preview-stat"><b>✓</b><small>Attendance & Calendar</small></div><div class="erp-preview-stat"><b>✓</b><small>Overtime & Payroll</small></div></div></div>
@@ -115,7 +115,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const SUPABASE_URL="https://niwbglycphcieilbjnpa.supabase.co";
 const SUPABASE_KEY="sb_publishable_ITQVNjHh003w6bvJ4hgrHw_0elMJH-D";
 const db=createClient(SUPABASE_URL,SUPABASE_KEY);
-let activeErpCompanyId=null, erpCompanies=[], erpCurrencyCode="SAR";
+let activeErpCompanyId=null, erpCompanies=[], erpCurrencyCode="SAR", erpCurrentRole="viewer";
 const $=id=>document.getElementById(id);
 if(localStorage.getItem("syk-global-erp-language-version")!=="3"){localStorage.setItem("syk-global-erp-language","en");localStorage.setItem("syk-global-erp-language-version","3");}
 let lang=localStorage.getItem("syk-global-erp-language")||"en";
@@ -347,8 +347,18 @@ async function loadErpExtras(){
   db.from("erp_company_members").select("role").eq("company_id",activeErpCompanyId).eq("user_id",user.id).maybeSingle(),
   db.from("erp_work_schedules").select("id,employee_id,work_date,start_time,end_time,shift_name").eq("company_id",activeErpCompanyId).order("work_date",{ascending:true}).limit(60)
  ]);
- const role=membership.data?.role||"";
+ const role=membership.data?.role||"viewer";erpCurrentRole=role;
  const canReview=["owner","admin","hr"].includes(role);
+ $("erpFinanceTile").classList.toggle("hidden",!["owner","admin","accountant"].includes(role));
+ $("erpInventoryTile").classList.toggle("hidden",!["owner","admin","inventory_manager"].includes(role));
+ $("erpSalesTile").classList.toggle("hidden",!["owner","admin","sales","accountant"].includes(role));
+ $("erpBranchesTile").classList.toggle("hidden",!["owner","admin","hr"].includes(role));
+ $("finSave").disabled=!["owner","admin","accountant"].includes(role);
+ $("prodSave").disabled=!["owner","admin","inventory_manager"].includes(role);
+ $("supplierSave").disabled=!["owner","admin","inventory_manager","accountant"].includes(role);
+ $("custSave").disabled=!["owner","admin","sales"].includes(role);
+ $("invoiceSave").disabled=!["owner","admin","sales"].includes(role);
+ $("branchSave").disabled=!["owner","admin"].includes(role);
  const ll=$("leaveList");if(ll&&!leaves.error){ll.replaceChildren();if(!(leaves.data||[]).length)ll.textContent="ابھی کوئی درخواست نہیں۔";else leaves.data.forEach(x=>{const row=document.createElement("div");row.className="erp-row";const left=document.createElement("div"),b=document.createElement("b"),sm=document.createElement("small");b.textContent=x.leave_type+" · "+x.status;sm.textContent=x.start_date+" تا "+x.end_date+(x.reason?" · "+x.reason:"");left.append(b,sm);row.append(left);if(canReview&&x.status==="pending"){const actions=document.createElement("div");actions.className="erp-actions";["approved","rejected"].forEach(st=>{const btn=document.createElement("button");btn.type="button";btn.className="secondary mini-action";btn.textContent=st==="approved"?"منظور":"مسترد";btn.onclick=async()=>{btn.disabled=true;const {error}=await db.from("erp_leave_requests").update({status:st,reviewed_by:user.id,reviewed_at:new Date().toISOString()}).eq("id",x.id);if(error){erpMessage("leaveMsg",error.message);btn.disabled=false;return}erpMessage("leaveMsg",st==="approved"?"چھٹی منظور ہو گئی۔":"درخواست مسترد ہو گئی۔",true);await loadErpExtras()};actions.append(btn)});row.append(actions)}ll.append(row)})}
  const company=erpCompanies.find(c=>c.id===activeErpCompanyId);
  const emp=$("scheduleEmployee");if(emp){emp.replaceChildren();const opt=document.createElement("option");opt.value="";opt.textContent="ملازم منتخب کریں";emp.append(opt);if(company?.legacy_group_id){const {data:workers,error}=await db.from("employees").select("id,display_name").eq("group_id",company.legacy_group_id).eq("active",true).order("display_name");if(!error)(workers||[]).forEach(w=>{const o=document.createElement("option");o.value=w.id;o.textContent=w.display_name;emp.append(o)})}}
