@@ -11,7 +11,7 @@ This document describes the preview branch `preview/erp-modules`. The default `m
 - Role-aware module/action visibility in the client.
 - Atomic invoice + invoice-line creation through `erp_create_invoice`.
 - Server-side company provisioning through `erp-create-company`.
-- New authenticated AI gateway Edge Function: `erp-ai-assistant` (deployed, but requires provider secrets and UI wiring before it can be used).
+- New authenticated AI gateway Edge Function: `erp-ai-assistant` (deployed; AI chat UI is now wired in the preview). The gateway enforces the configured exact Origin, requires a valid JWT and company membership, limits request size, and keeps the provider key server-side.
 
 ## AI assistant: secure activation
 
@@ -38,7 +38,8 @@ Do not disable RLS or expose service-role credentials to silence warnings.
 
 ## Not yet production-ready
 
-- Wire an AI chat screen to `erp-ai-assistant` after secrets/origin are configured.
+- Configure `AI_API_KEY` and exact `ERP_ALLOWED_ORIGIN` in Supabase Edge Function secrets; until then the chat intentionally reports that AI is not configured.
+- Add durable per-user AI rate limiting and usage accounting before enabling paid/public usage.
 - End-to-end test login, company isolation, every role, attendance, payroll, stock, invoices and leave approval on Android.
 - Add rate limiting/usage accounting for AI and audit trails for sensitive writes.
 - Complete English/Urdu/Arabic translation QA and accessibility checks.
