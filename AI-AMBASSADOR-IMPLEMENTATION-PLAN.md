@@ -6,7 +6,7 @@
 - Browser speech synthesis and optional speech recognition.
 - A separate `syk-ai-ambassador` Supabase Edge Function is deployed (JWT disabled by design for public visitors; fixed GitHub Pages origin check, request limits, short input/output caps, and in-memory per-IP throttling).\n- The page calls that function for AI answers; if the provider key/model is unavailable, it falls back to clearly labeled demo answers. End-to-end provider success has not yet been verified from the hosted page.
 - Suggestions are stored in the current browser's localStorage and can be exported as JSON.
-- The Ambassador page calls only its isolated AI Edge Function. It does not call ERP tables or the existing company-member AI gateway.\n- The provider key is read only from the server-side `AMBASSADOR_AI_API_KEY` secret. The frontend contains no provider key.\n- Advice is still local-only; no automatic owner delivery.\n- Existing ERP tables and existing `erp-ai-assistant` security were not intentionally changed.
+- The Ambassador page calls only its isolated AI Edge Function. It does not call ERP tables or the existing company-member AI gateway.\n- The provider key is read only from the server-side `AMBASSADOR_AI_API_KEY` secret. The frontend contains no provider key.\n- Advice is submitted through the separate `syk-ai-ambassador-advice` Edge Function into `public.syk_ambassador_feedback`; table RLS allows reads only to authenticated ERP super-admins. The project owner can review submissions in Supabase Table Editor or SQL Editor. No email notifications are configured.\n- Existing ERP tables and existing `erp-ai-assistant` security were not intentionally changed.
 
 ## Required production stages
 
@@ -26,8 +26,8 @@ Use a licensed/consented portrait. A still image with CSS mouth animation is onl
 - Verify mobile Safari/Chrome Android, microphone permission denial, offline mode, and accessibility.
 - Test prompt injection, oversized payloads, abuse/rate limiting, origin validation, and secret leakage.
 - Verify advice isolation and owner-only access.
-- Confirm actual hosting URL and HTTPS.
+- Confirm actual hosting URL and HTTPS. A Supabase Edge Function serves the mobile preview at `https://niwbglycphcieilbjnpa.supabase.co/functions/v1/syk-ai-ambassador-app`.
 - Keep this preview separate from ERP production until all checks pass.
 
 ## Release status
-Preview only. The separate AI gateway is deployed, but successful provider calls and hosted-page integration are not yet verified. Advice delivery, real-time video avatar/lip-sync, and public hosting remain unimplemented/unverified.
+Preview is deployed as a Supabase Edge Function page, with separate AI chat and advice submission functions. AI provider calls still need an end-to-end user test; web fetch verification is unavailable. Advice is stored in a dedicated table with super-admin-only reads. Email notifications, durable abuse controls/usage caps, and real-time video avatar/lip-sync remain unimplemented.
