@@ -6,7 +6,7 @@
   `https://niwbglycphcieilbjnpa.supabase.co/functions/v1/syk-ai-ambassador-app`.
 - Optional local portrait preview (image is not uploaded), browser speech synthesis, and optional browser speech recognition.
 - Real Gemini chat is routed through the separate `syk-ai-ambassador` Edge Function. The page contains no Gemini API key.
-- Default model is `gemini-3.8-flash`; the visitor experience depends on Google's free-tier availability and limits. Provider success has not yet been verified from an actual browser session.
+- Default model is `gemini-3.8-flash`; Google currently lists this model with free-tier access, subject to limits. Google says free-tier content may be used to improve products, so the UI warns visitors not to enter confidential company, employee, or customer data. Provider success still needs an actual browser test.
 - A fallback demo answer appears if the provider call fails.
 - Suggestions are submitted through `syk-ai-ambassador-advice` into `public.syk_ambassador_feedback`.
 
