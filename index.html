@@ -90,24 +90,24 @@ body{background:radial-gradient(700px 440px at 95% 0%,#0d4144 0%,transparent 58%
  <div class="erp-preview"><strong>موجودہ Attendance نظام</strong><div class="erp-preview-grid" style="margin-top:10px"><div class="erp-preview-stat"><b>✓</b><small>Login & OTP</small></div><div class="erp-preview-stat"><b>✓</b><small>Workers & Groups</small></div><div class="erp-preview-stat"><b>✓</b><small>Attendance & Calendar</small></div><div class="erp-preview-stat"><b>✓</b><small>Overtime & Payroll</small></div></div></div>
 </section>
 <section class="panel hidden" id="finance">
- <div class="section-heading"><h3>💳 Finance & Accounting</h3><span class="erp-coming">محفوظ لین دین</span></div>
- <div class="erp-form"><label>قسم<select id="finType"><option value="income">آمدنی</option><option value="expense">خرچ</option><option value="transfer">منتقلی</option></select></label><label>کیٹیگری<input id="finCategory" placeholder="تنخواہ، کرایہ، سیلز..." maxlength="80"></label><label>رقم<input id="finAmount" type="number" min="0.01" step="0.01" inputmode="decimal"></label><label>تاریخ<input id="finDate" type="date"></label><label>تفصیل<input id="finDescription" maxlength="1000"></label><button id="finSave" type="button">لین دین محفوظ کریں</button><p id="finMsg" class="erp-note" aria-live="polite"></p></div>
+ <div class="section-heading"><h3 data-i18n="erpFinanceTitle">💳 Finance & Accounting</h3><span class="erp-coming">محفوظ لین دین</span></div>
+ <div class="erp-form"><label><span data-i18n="erpTypeLabel">Type</span><select id="finType"><option value="income">آمدنی</option><option value="expense">خرچ</option><option value="transfer">منتقلی</option></select></label><label><span data-i18n="erpCategoryLabel">Category</span><input id="finCategory" placeholder="تنخواہ، کرایہ، سیلز..." maxlength="80"></label><label><span data-i18n="erpAmountLabel">Amount</span><input id="finAmount" type="number" min="0.01" step="0.01" inputmode="decimal"></label><label><span data-i18n="erpDateLabel">Date</span><input id="finDate" type="date"></label><label><span data-i18n="erpDescriptionLabel">Description</span><input id="finDescription" maxlength="1000"></label><button id="finSave" type="button" data-i18n="erpSaveFinance">Save transaction</button><p id="finMsg" class="erp-note" aria-live="polite"></p></div>
  <div class="erp-preview-grid"><div class="erp-preview-stat"><b id="finIncome">0</b><small>کل آمدنی</small></div><div class="erp-preview-stat"><b id="finExpense">0</b><small>کل اخراجات</small></div><div class="erp-preview-stat"><b id="finProfit">0</b><small>خالص فرق</small></div><div class="erp-preview-stat"><b id="finCount">0</b><small>لین دین</small></div></div><div id="finList" class="erp-list"><p class="erp-empty">ابھی کوئی لین دین نہیں۔</p></div><button class="secondary" data-tab="erp">واپس ERP</button>
 </section>
 <section class="panel hidden" id="inventory">
- <div class="section-heading"><h3>📦 Inventory & Warehouse</h3><span class="erp-coming">اسٹاک ریکارڈ</span></div>
- <div class="erp-form"><label>پروڈکٹ کا نام<input id="prodName" maxlength="180"></label><label>SKU / کوڈ<input id="prodSku" maxlength="80"></label><label>یونٹ<input id="prodUnit" value="pcs" maxlength="20"></label><label>خرید قیمت<input id="prodCost" type="number" min="0" step="0.01"></label><label>فروخت قیمت<input id="prodPrice" type="number" min="0" step="0.01"></label><label>ابتدائی مقدار<input id="prodQty" type="number" step="0.001" value="0"></label><button id="prodSave" type="button">پروڈکٹ اور اسٹاک محفوظ کریں</button><p id="prodMsg" class="erp-note" aria-live="polite"></p></div><div id="prodList" class="erp-list"><p class="erp-empty">ابھی کوئی پروڈکٹ نہیں۔</p></div><div class="erp-form"><strong>سپلائر شامل کریں</strong><label>سپلائر کا نام<input id="supplierName" maxlength="180"></label><label>فون<input id="supplierPhone" maxlength="40"></label><label>ای میل<input id="supplierEmail" type="email" maxlength="254"></label><button id="supplierSave" type="button">سپلائر محفوظ کریں</button><p id="supplierMsg" class="erp-note" aria-live="polite"></p></div><div id="supplierList" class="erp-list"></div><button class="secondary" data-tab="erp">واپس ERP</button>
+ <div class="section-heading"><h3 data-i18n="erpInventoryTitle">📦 Inventory & Warehouse</h3><span class="erp-coming">اسٹاک ریکارڈ</span></div>
+ <div class="erp-form"><label><span data-i18n="erpProductLabel">Product name</span><input id="prodName" maxlength="180"></label><label><span data-i18n="erpSkuLabel">SKU / code</span><input id="prodSku" maxlength="80"></label><label><span data-i18n="erpUnitLabel">Unit</span><input id="prodUnit" value="pcs" maxlength="20"></label><label><span data-i18n="erpCostLabel">Purchase price</span><input id="prodCost" type="number" min="0" step="0.01"></label><label><span data-i18n="erpPriceLabel">Sale price</span><input id="prodPrice" type="number" min="0" step="0.01"></label><label><span data-i18n="erpQtyLabel">Opening quantity</span><input id="prodQty" type="number" step="0.001" value="0"></label><button id="prodSave" type="button" data-i18n="erpSaveProductLabel">Save product and stock</button><p id="prodMsg" class="erp-note" aria-live="polite"></p></div><div id="prodList" class="erp-list"><p class="erp-empty">ابھی کوئی پروڈکٹ نہیں۔</p></div><div class="erp-form"><strong data-i18n="erpSupplierTitle">Add supplier</strong><label><span data-i18n="erpSupplierLabel">Supplier name</span><input id="supplierName" maxlength="180"></label><label><span data-i18n="erpSupplierPhone">Phone</span><input id="supplierPhone" maxlength="40"></label><label><span data-i18n="erpSupplierEmail">Email</span><input id="supplierEmail" type="email" maxlength="254"></label><button id="supplierSave" type="button" data-i18n="erpSaveSupplierLabel">Save supplier</button><p id="supplierMsg" class="erp-note" aria-live="polite"></p></div><div id="supplierList" class="erp-list"></div><button class="secondary" data-tab="erp">واپس ERP</button>
 </section>
-<section class="panel hidden" id="hr"><div class="section-heading"><h3>👥 HR · Leave & Schedule</h3></div>
-<div class="erp-form"><strong>چھٹی کی درخواست</strong><label>چھٹی کی قسم<select id="leaveType"><option value="annual">سالانہ</option><option value="sick">بیماری</option><option value="unpaid">بغیر تنخواہ</option><option value="emergency">ایمرجنسی</option><option value="other">دیگر</option></select></label><label>شروع ہونے کی تاریخ<input id="leaveStart" type="date"></label><label>آخری تاریخ<input id="leaveEnd" type="date"></label><label>وجہ<input id="leaveReason" maxlength="1000"></label><button id="leaveSave" type="button">چھٹی کی درخواست بھیجیں</button><p id="leaveMsg" class="erp-note" aria-live="polite"></p></div><div id="leaveList" class="erp-list"></div><div class="erp-form"><strong>ڈیوٹی شیڈول بنائیں</strong><label>ملازم<select id="scheduleEmployee"><option value="">ملازم منتخب کریں</option></select></label><label>تاریخ<input id="scheduleDate" type="date"></label><label>شفٹ کا نام<input id="scheduleShift" maxlength="80" placeholder="صبح / رات"></label><label>شروع<input id="scheduleStart" type="time"></label><label>اختتام<input id="scheduleEnd" type="time"></label><button id="scheduleSave" type="button">شیڈول محفوظ کریں</button><p id="scheduleMsg" class="erp-note" aria-live="polite"></p></div><div id="scheduleList" class="erp-list"></div><button class="secondary" data-tab="erp">واپس ERP</button></section>
+<section class="panel hidden" id="hr"><div class="section-heading"><h3 data-i18n="erpHRTitle">👥 HR · Leave & Schedule</h3></div>
+<div class="erp-form"><strong data-i18n="erpLeaveRequest">Leave request</strong><label><span data-i18n="erpLeaveTypeLabel">Leave type</span><select id="leaveType"><option value="annual">سالانہ</option><option value="sick">بیماری</option><option value="unpaid">بغیر تنخواہ</option><option value="emergency">ایمرجنسی</option><option value="other">دیگر</option></select></label><label><span data-i18n="erpLeaveStartLabel">Start date</span><input id="leaveStart" type="date"></label><label><span data-i18n="erpLeaveEndLabel">End date</span><input id="leaveEnd" type="date"></label><label><span data-i18n="erpLeaveReasonLabel">Reason</span><input id="leaveReason" maxlength="1000"></label><button id="leaveSave" type="button" data-i18n="erpSubmitLeave">Submit leave request</button><p id="leaveMsg" class="erp-note" aria-live="polite"></p></div><div id="leaveList" class="erp-list"></div><div class="erp-form"><strong data-i18n="erpScheduleTitle">Create work schedule</strong><label><span data-i18n="erpScheduleEmployee">Employee</span><select id="scheduleEmployee"><option value="">ملازم منتخب کریں</option></select></label><label><span data-i18n="erpScheduleDate">Date</span><input id="scheduleDate" type="date"></label><label><span data-i18n="erpScheduleShift">Shift name</span><input id="scheduleShift" maxlength="80" placeholder="صبح / رات"></label><label><span data-i18n="erpScheduleStart">Start time</span><input id="scheduleStart" type="time"></label><label><span data-i18n="erpScheduleEnd">End time</span><input id="scheduleEnd" type="time"></label><button id="scheduleSave" type="button" data-i18n="erpScheduleSave">Save schedule</button><p id="scheduleMsg" class="erp-note" aria-live="polite"></p></div><div id="scheduleList" class="erp-list"></div><button class="secondary" data-tab="erp">واپس ERP</button></section>
 <section class="panel hidden" id="sales">
- <div class="section-heading"><h3>🧾 Sales & CRM</h3><span class="erp-coming">کسٹمر ریکارڈ</span></div>
- <div class="erp-form"><label>کسٹمر کا نام<input id="custName" maxlength="180"></label><label>فون<input id="custPhone" maxlength="40"></label><label>ای میل<input id="custEmail" type="email" maxlength="254"></label><label>پتہ<input id="custAddress" maxlength="500"></label><button id="custSave" type="button">کسٹمر محفوظ کریں</button><p id="custMsg" class="erp-note" aria-live="polite"></p></div><div id="custList" class="erp-list"><p class="erp-empty">ابھی کوئی کسٹمر نہیں۔</p></div><div class="erp-form"><strong>نئی سیلز انوائس</strong><label>کسٹمر<select id="invoiceCustomer"><option value="">واک اِن / عام کسٹمر</option></select></label><label>انوائس نمبر<input id="invoiceNo" maxlength="80" placeholder="INV-001"></label><label>تفصیل<input id="invoiceDescription" maxlength="180"></label><label>مقدار<input id="invoiceQty" type="number" min="0.001" step="0.001" value="1"></label><label>فی یونٹ قیمت<input id="invoicePrice" type="number" min="0" step="0.01"></label><label>ٹیکس رقم<input id="invoiceTax" type="number" min="0" step="0.01" value="0"></label><button id="invoiceSave" type="button">انوائس جاری کریں</button><p id="invoiceMsg" class="erp-note" aria-live="polite"></p></div><div id="invoiceList" class="erp-list"></div><button class="secondary" data-tab="erp">واپس ERP</button>
+ <div class="section-heading"><h3 data-i18n="erpSalesTitle">🧾 Sales & CRM</h3><span class="erp-coming">کسٹمر ریکارڈ</span></div>
+ <div class="erp-form"><label><span data-i18n="erpCustomerLabel">Customer name</span><input id="custName" maxlength="180"></label><label><span data-i18n="erpCustomerPhone">Phone</span><input id="custPhone" maxlength="40"></label><label><span data-i18n="erpCustomerEmail">Email</span><input id="custEmail" type="email" maxlength="254"></label><label><span data-i18n="erpCustomerAddress">Address</span><input id="custAddress" maxlength="500"></label><button id="custSave" type="button" data-i18n="erpSaveCustomerLabel">Save customer</button><p id="custMsg" class="erp-note" aria-live="polite"></p></div><div id="custList" class="erp-list"><p class="erp-empty">ابھی کوئی کسٹمر نہیں۔</p></div><div class="erp-form"><strong data-i18n="erpInvoiceTitle">New sales invoice</strong><label><span data-i18n="erpInvoiceCustomerLabel">Customer</span><select id="invoiceCustomer"><option value="">واک اِن / عام کسٹمر</option></select></label><label><span data-i18n="erpInvoiceNumberLabel">Invoice number</span><input id="invoiceNo" maxlength="80" placeholder="INV-001"></label><label><span data-i18n="erpInvoiceDescLabel">Description</span><input id="invoiceDescription" maxlength="180"></label><label><span data-i18n="erpInvoiceQuantityLabel">Quantity</span><input id="invoiceQty" type="number" min="0.001" step="0.001" value="1"></label><label><span data-i18n="erpInvoiceUnitPriceLabel">Unit price</span><input id="invoicePrice" type="number" min="0" step="0.01"></label><label><span data-i18n="erpInvoiceTaxLabel">Tax amount</span><input id="invoiceTax" type="number" min="0" step="0.01" value="0"></label><button id="invoiceSave" type="button" data-i18n="erpIssueInvoiceLabel">Issue invoice</button><p id="invoiceMsg" class="erp-note" aria-live="polite"></p></div><div id="invoiceList" class="erp-list"></div><button class="secondary" data-tab="erp">واپس ERP</button>
 </section>
 <section class="panel hidden" id="branches">
- <div class="section-heading"><h3>🏢 Companies & Teams</h3></div><p class="erp-note">ہر کمپنی کا الگ ڈیٹا اور مالک ہے۔ ٹیم ممبرز کو بعد میں محفوظ دعوتی نظام کے ذریعے شامل کیا جائے گا۔</p><div class="erp-form"><strong>نئی برانچ</strong><label>برانچ کا نام<input id="branchName" maxlength="160"></label><label>برانچ کوڈ<input id="branchCode" maxlength="50"></label><label>پتہ<input id="branchAddress" maxlength="500"></label><button id="branchSave" type="button">برانچ محفوظ کریں</button><p id="branchMsg" class="erp-note" aria-live="polite"></p></div><div id="branchList" class="erp-list"></div><div id="companyList" class="erp-list"></div><button class="secondary" data-tab="erp">واپس ERP</button>
+ <div class="section-heading"><h3 data-i18n="erpBranchesTitle">🏢 Companies & Branches</h3></div><p class="erp-note">ہر کمپنی کا الگ ڈیٹا اور مالک ہے۔ ٹیم ممبرز کو بعد میں محفوظ دعوتی نظام کے ذریعے شامل کیا جائے گا۔</p><div class="erp-form"><strong data-i18n="erpBranchTitle">Add branch</strong><label><span data-i18n="erpBranchLabel">Branch name</span><input id="branchName" maxlength="160"></label><label><span data-i18n="erpBranchCodeLabel">Branch code</span><input id="branchCode" maxlength="50"></label><label><span data-i18n="erpBranchAddressLabel">Address</span><input id="branchAddress" maxlength="500"></label><button id="branchSave" type="button" data-i18n="erpSaveBranchLabel">Save branch</button><p id="branchMsg" class="erp-note" aria-live="polite"></p></div><div id="branchList" class="erp-list"></div><div id="companyList" class="erp-list"></div><button class="secondary" data-tab="erp">واپس ERP</button>
 </section>
-<section class="panel hidden" id="assistant"><div class="section-heading"><h3>🤖 AI Business Assistant</h3><span class="erp-coming">AI کنکشن باقی</span></div><div class="erp-preview"><strong>کاروباری معاون</strong><p class="erp-note">یہاں آمدنی، اخراجات، اسٹاک اور حاضری کی رپورٹیں ایک جگہ آئیں گی۔ AI جواب تب فعال ہوگا جب محفوظ AI سروس کنفیگر ہو؛ ابھی کوئی فرضی جواب نہیں دکھایا جاتا۔</p></div><button class="secondary" data-tab="erp">واپس ERP</button></section>
+<section class="panel hidden" id="assistant"><div class="section-heading"><h3 data-i18n="erpAssistantTitle">🤖 AI Business Assistant</h3><span class="erp-coming">AI کنکشن باقی</span></div><div class="erp-preview"><strong>کاروباری معاون</strong><p class="erp-note">یہاں آمدنی، اخراجات، اسٹاک اور حاضری کی رپورٹیں ایک جگہ آئیں گی۔ AI جواب تب فعال ہوگا جب محفوظ AI سروس کنفیگر ہو؛ ابھی کوئی فرضی جواب نہیں دکھایا جاتا۔</p></div><button class="secondary" data-tab="erp">واپس ERP</button></section>
 <p id="appMsg" aria-live="polite"></p><div class="notice" data-i18n="security">حفاظتی اصول: آپ کے اکاؤنٹ کو صرف وہی ریکارڈ دکھایا جائے گا جس کی اجازت ڈیٹابیس دیتا ہے۔ حتمی تنخواہ جاری کرنے سے پہلے منتظم ریکارڈ کی تصدیق کرے۔</div>
 </main><footer class="muted" style="text-align:center;padding:22px">SYK Global ERP · Smart Workforce Management</footer></div>
 <script type="module">
@@ -189,7 +189,74 @@ const L={
 "erpUnitPrice":"Unit price",
 "erpTax":"Tax amount",
 "erpIssueInvoice":"Issue invoice",
-"erpAiNote":"AI service is not connected yet. No generated answers are shown as real data."
+"erpAiNote":"AI service is not connected yet. No generated answers are shown as real data.",
+"erpHRTitle":"HR, Leave & Schedules",
+"erpFinanceTitle":"Finance & Accounting",
+"erpInventoryTitle":"Inventory & Warehouse",
+"erpSalesTitle":"Sales & CRM",
+"erpBranchesTitle":"Companies & Branches",
+"erpAssistantTitle":"AI Business Assistant",
+"erpLeaveTypeLabel":"Leave type",
+"erpLeaveStartLabel":"Start date",
+"erpLeaveEndLabel":"End date",
+"erpLeaveReasonLabel":"Reason",
+"erpSubmitLeave":"Submit leave request",
+"erpScheduleTitle":"Create work schedule",
+"erpScheduleEmployee":"Employee",
+"erpScheduleDate":"Date",
+"erpScheduleShift":"Shift name",
+"erpScheduleStart":"Start time",
+"erpScheduleEnd":"End time",
+"erpScheduleSave":"Save schedule",
+"erpTypeLabel":"Type",
+"erpCategoryLabel":"Category",
+"erpAmountLabel":"Amount",
+"erpDateLabel":"Date",
+"erpDescriptionLabel":"Description",
+"erpSaveFinance":"Save transaction",
+"erpProductLabel":"Product name",
+"erpSkuLabel":"SKU / code",
+"erpUnitLabel":"Unit",
+"erpCostLabel":"Purchase price",
+"erpPriceLabel":"Sale price",
+"erpQtyLabel":"Opening quantity",
+"erpSaveProductLabel":"Save product and stock",
+"erpSupplierTitle":"Add supplier",
+"erpSupplierLabel":"Supplier name",
+"erpSupplierPhone":"Phone",
+"erpSupplierEmail":"Email",
+"erpSaveSupplierLabel":"Save supplier",
+"erpCustomerLabel":"Customer name",
+"erpCustomerPhone":"Phone",
+"erpCustomerEmail":"Email",
+"erpCustomerAddress":"Address",
+"erpSaveCustomerLabel":"Save customer",
+"erpBranchTitle":"Add branch",
+"erpBranchLabel":"Branch name",
+"erpBranchCodeLabel":"Branch code",
+"erpBranchAddressLabel":"Address",
+"erpSaveBranchLabel":"Save branch",
+"erpInvoiceTitle":"New sales invoice",
+"erpInvoiceCustomerLabel":"Customer",
+"erpInvoiceNumberLabel":"Invoice number",
+"erpInvoiceDescLabel":"Description",
+"erpInvoiceQuantityLabel":"Quantity",
+"erpInvoiceUnitPriceLabel":"Unit price",
+"erpInvoiceTaxLabel":"Tax amount",
+"erpIssueInvoiceLabel":"Issue invoice",
+"erpTaxRegistration":"Tax / VAT registration number",
+"erpFiscalStart":"Fiscal year starts in",
+"erpRecentIncome":"Total income",
+"erpRecentExpenses":"Total expenses",
+"erpNetBalance":"Net balance",
+"erpTransactionCount":"Transactions",
+"erpNoLeave":"No leave requests yet.",
+"erpNoSchedule":"No work schedules yet.",
+"erpNoInvoices":"No invoices yet.",
+"erpNoProducts":"No products yet.",
+"erpNoCustomers":"No customers yet.",
+"erpNoBranches":"No branches yet.",
+"erpNoSuppliers":"No suppliers yet."
 };
 const dictionaries={
 ar:{"brandTag":"الحضور الذكي • التقويم • الرواتب","loginTitle":"تسجيل دخول آمن","loginDesc":"سجّل الدخول. يمكن للعامل رؤية سجلاته فقط.","email":"البريد الإلكتروني","password":"كلمة المرور","login":"تسجيل الدخول","logout":"تسجيل الخروج","welcome":"مرحباً بك في SYK Global ERP","roleAdmin":"المسؤول الرئيسي — صلاحية الإدارة الكاملة","roleWorker":"حساب العامل — سجلاته فقط","workers":"إجمالي العمال","myAccount":"حسابي","presentMonth":"الحضور هذا الشهر","otHours":"ساعات إضافية","dashboard":"لوحة التحكم","workerTab":"العمال","attendanceTab":"الحضور","overtimeTab":"العمل الإضافي","payroll":"الرواتب","homeTitle":"ملخص الشهر","workerTitle":"إدارة العمال","addWorkerTitle":"إضافة عامل","fullName":"الاسم الكامل","invite":"إرسال دعوة","newWorker":"+ إضافة عامل","calendar":"تقويم الحضور","monthView":"عرض شهري","allWorkers":"كل العمال","myRecords":"سجلاتي","pdf":"PDF / طباعة","present":"حاضر","absent":"غائب","holiday":"إجازة","totalRecords":"إجمالي السجلات","holidays":"الإجازات","rate":"نسبة الحضور","totalOt":"إجمالي الوقت الإضافي","enterAttendance":"تسجيل الحضور","worker":"العامل","date":"التاريخ","status":"الحالة","save":"حفظ","noAttendance":"لا توجد سجلات حضور بعد.","overtimeTitle":"العمل الإضافي","hours":"الساعات","saveOt":"حفظ الوقت الإضافي","noOt":"لا توجد ساعات إضافية.","payTitle":"تقدير الراتب الشهري","payDesc":"أيام الحضور × الأجر اليومي + الساعات الإضافية × سعر الساعة.","rateTitle":"تحديد الأجر","dutyHours":"ساعات العمل","dailySalary":"الأجر اليومي","otRate":"سعر الساعة الإضافية","effective":"تاريخ السريان","saveRate":"حفظ الأجر","security":"الأمان: يعرض حسابك السجلات المسموح بها فقط."},
