@@ -1,7 +1,7 @@
 {
-  "name": "SYK Duty — Workforce & Payroll",
-  "short_name": "SYK Duty",
-  "description": "Smart Workforce, Attendance Calendar, Overtime and Payroll",
+  "name": "SYK Global ERP — Business & Workforce Management",
+  "short_name": "SYK ERP",
+  "description": "International business management with workforce, attendance, finance, inventory and sales",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
