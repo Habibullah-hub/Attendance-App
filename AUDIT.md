@@ -173,9 +173,9 @@ Other inspected functions: `public.current_employee_id()` and `public.erp_create
 
 The live catalog reports `authenticated` has `TRUNCATE` on the following public relations:
 
-`attendance`, `audit_log`, `erp_approvals`, `erp_branches`, `erp_companies`, `erp_company_members`, `erp_customers`, `erp_finance_transactions`, `erp_group_members`, `erp_groups`, `erp_inventory_products`, `erp_leave_requests`, `erp_sales_invoice_items`, `erp_sales_invoices`, `erp_stock_movements`, `erp_suppliers`, `erp_work_schedules`, `overtime`, `pay_rates`.
+`attendance`, `audit_log`, `employees`, `erp_approvals`, `erp_branches`, `erp_companies`, `erp_company_members`, `erp_customers`, `erp_finance_transactions`, `erp_group_members`, `erp_groups`, `erp_inventory_products`, `erp_leave_requests`, `erp_sales_invoice_items`, `erp_sales_invoices`, `erp_stock_movements`, `erp_suppliers`, `erp_work_schedules`, `overtime`, `pay_rates`.
 
-The catalog also reports `authenticated` has `TRUNCATE` on the `erp_finance_summary` view grant entry, which should be checked as a view/privilege reporting anomaly. `employees` has SELECT, REFERENCES, TRIGGER and TRUNCATE; `syk_ambassador_feedback` has SELECT only.
+The catalog also reports `authenticated` has `TRUNCATE` privilege on the `erp_finance_summary` view (`has_table_privilege` returned true), although PostgreSQL does not permit a normal TRUNCATE operation on a view. Treat this as an unusual grant/catalog result and verify through an execution test in a disposable staging environment; do not test against production. `employees` has SELECT, REFERENCES, TRIGGER and TRUNCATE; `syk_ambassador_feedback` has SELECT only.
 
 **Impact:** PostgreSQL TRUNCATE is a table-level privilege and is not constrained by row-level security policies. An authenticated role with this grant may be able to empty an entire table even when RLS restricts row-level DELETE. This is incompatible with the owner's preservation requirement and is a high-priority security/data-integrity defect.
 
@@ -522,4 +522,4 @@ The table in section B is a readable summary. This appendix records the catalog 
 
 - `erp_finance_summary` has `reloptions = {security_invoker=true}`; view definition groups `erp_finance_transactions` by company/currency and sums income/expense. Exact current view row count: 0.
 - Direct privilege verification returned: authenticated TRUNCATE = true for attendance, employees, pay_rates and finance_transactions; anon SELECT on attendance = false.
-- GitHub Actions workflow run lookup for the audited feature commit returned an empty run list. This commit has no verified PR-triggered workflow run; CI is **not green/verified**.
+- GitHub Actions workflow run lookups for the audited feature commit returned empty run lists for both `pull_request` and `push` events. CI is **not green/verified**.
