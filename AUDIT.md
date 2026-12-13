@@ -15,7 +15,7 @@
 - **CRITICAL: authenticated has TABLE TRUNCATE privilege on almost every public table**, including `attendance`, `employees`, `pay_rates`, payroll-adjacent data and financial/business tables. TRUNCATE is not filtered by RLS. This is a data-loss exposure and must be removed in a separately approved security migration after owner review.
 - Several SECURITY DEFINER functions use `search_path=public, private, auth` rather than an empty path. They require hardening review. Trigger helper functions also show PUBLIC EXECUTE grants.
 - The database currently has one company, one company member, one group and one group member. Legacy employees, attendance, overtime, pay_rates and legacy audit_log each currently contain zero rows.
-- No evidence of a configured GitHub Actions CI workflow was found at the checked path `.github/workflows/ci.yml`; CI status is therefore **not verified**, not green.
+- A recursive Git tree inspection of the audited branch contains no `.github/workflows/` directory or workflow files. CI status is therefore **not verified**, not green.
 
 ## A. Database inventory — exact row counts
 
@@ -183,7 +183,7 @@ The catalog also reports `authenticated` has `TRUNCATE` privilege on the `erp_fi
 
 ## F. CI / repository operating controls
 
-- Checked path `.github/workflows/ci.yml` was not found on the feature branch (404). This does not prove no workflow exists under another filename; inspect the full `.github/workflows` directory before declaring CI absent.
+- A recursive Git tree inspection found no `.github/workflows/` directory and no GitHub Actions workflow files on the feature branch. No workflow run was found for the audited commit for either `push` or `pull_request` events.
 - No CI run has been reported as green in this audit.
 - The audit was read-only. No production migration was run, no secrets were rotated, and no paid resource was created.
 
@@ -522,4 +522,10 @@ The table in section B is a readable summary. This appendix records the catalog 
 
 - `erp_finance_summary` has `reloptions = {security_invoker=true}`; view definition groups `erp_finance_transactions` by company/currency and sums income/expense. Exact current view row count: 0.
 - Direct privilege verification returned: authenticated TRUNCATE = true for attendance, employees, pay_rates and finance_transactions; anon SELECT on attendance = false.
-- GitHub Actions workflow run lookups for the audited feature commit returned empty run lists for both `pull_request` and `push` events. CI is **not green/verified**.
+- GitHub Actions workflow run lookups for the audited feature commit returned empty run lists for both `pull_request` and `push` events. CI is **not configured / not verified green**.
+
+
+## H. Repository tree observation
+
+- The audited feature branch has no `.github/workflows/` directory, so the v4 CI-first requirement is currently unmet.
+- The root tree contains both `index.html` (139,386 bytes) and `Index.html` (1 byte). Git paths are case-sensitive on Linux hosting; the one-byte uppercase file is a likely accidental duplicate and should be reviewed, not deleted without owner approval.
