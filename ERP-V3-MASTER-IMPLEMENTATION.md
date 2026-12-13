@@ -46,3 +46,7 @@ The first v3.0 foundation migration adds organization hierarchy, employee detail
 - PDF/XLSX/CSV samples are generated and validated.
 - Backup restore is executed and evidenced.
 - Live URL, branch, commit, migrations, logs, test evidence, and limitations are documented.
+
+
+## Foundation smoke-test harness
+A read-only SQL smoke test is committed at `supabase/tests/erp_v3_foundation_smoke.sql`. Run it only after the migration has been applied to a staging database. It checks RLS activation, anon privilege denial, append-only audit privileges/triggers, and expanded company roles. It does not replace two-real-tenant negative tests or the full role × table matrix.
