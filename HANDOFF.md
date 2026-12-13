@@ -9,7 +9,7 @@
 ## Current state
 - v4.0 is adopted as the operating directive; v2.0/v3.0 remain the functional scope.
 - Database audit queries were read-only.
-- Critical finding: authenticated has TRUNCATE privilege on 19 public tables; RLS does not protect TRUNCATE.
+- Critical finding: authenticated has TRUNCATE privilege on 20 of 21 public base tables; RLS does not protect TRUNCATE.
 - Several SECURITY DEFINER functions use non-empty `search_path=public, private, auth`; PUBLIC EXECUTE is granted to some trigger helper functions.
 - All 22 inspected base tables have RLS enabled; no anon SELECT grants were found.
 - Exact current row counts are recorded in AUDIT.md.
@@ -18,7 +18,7 @@
 ## Open blockers
 1. Owner approval is required before removing authenticated TRUNCATE grants in production.
 2. GitHub Actions workflow inventory and latest CI status are not yet verified.
-3. Verify finance summary view security_invoker.
+3. Finance summary view verified as security_invoker=true; row count is 0.
 4. Cross-tenant role matrix requires two controlled tenant identities.
 5. Supabase staging branch cost must be checked before creating one.
 
