@@ -298,23 +298,23 @@ grant usage, select on sequence public.erp_audit_events_id_seq to authenticated;
 create policy erp_departments_read on public.erp_departments for select to authenticated
 using ((select private.is_erp_super_admin()) or (select private.is_company_member(company_id)));
 create policy erp_departments_insert on public.erp_departments for insert to authenticated
-with check ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
+with check ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
 create policy erp_departments_update on public.erp_departments for update to authenticated
-using ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])))
-with check ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
+using ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])))
+with check ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
 create policy erp_departments_delete on public.erp_departments for delete to authenticated
-using ((select private.has_company_role(company_id, array['owner','admin']::text[])));
+using ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin']::text[])));
 
 -- Teams
 create policy erp_teams_read on public.erp_teams for select to authenticated
 using ((select private.is_erp_super_admin()) or (select private.is_company_member(company_id)));
 create policy erp_teams_insert on public.erp_teams for insert to authenticated
-with check ((select private.has_company_role(company_id, array['owner','admin','hr','manager']::text[])));
+with check ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
 create policy erp_teams_update on public.erp_teams for update to authenticated
-using ((select private.has_company_role(company_id, array['owner','admin','hr','manager']::text[])))
-with check ((select private.has_company_role(company_id, array['owner','admin','hr','manager']::text[])));
+using ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr','manager']::text[])))
+with check ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr','manager']::text[])));
 create policy erp_teams_delete on public.erp_teams for delete to authenticated
-using ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
+using ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
 
 -- Employee detail records
 create policy erp_employee_details_read on public.erp_employee_details for select to authenticated
@@ -324,12 +324,12 @@ using (
   or exists (select 1 from public.employees e where e.id = employee_id and e.auth_user_id = (select auth.uid()))
 );
 create policy erp_employee_details_insert on public.erp_employee_details for insert to authenticated
-with check ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
+with check ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
 create policy erp_employee_details_update on public.erp_employee_details for update to authenticated
-using ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])))
-with check ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
+using ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])))
+with check ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
 create policy erp_employee_details_delete on public.erp_employee_details for delete to authenticated
-using ((select private.has_company_role(company_id, array['owner','admin']::text[])));
+using ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin']::text[])));
 
 -- Document metadata only; private file storage policies/bucket are a separate gated step.
 create policy erp_employee_documents_read on public.erp_employee_documents for select to authenticated
@@ -339,12 +339,12 @@ using (
   or exists (select 1 from public.employees e where e.id = employee_id and e.auth_user_id = (select auth.uid()))
 );
 create policy erp_employee_documents_insert on public.erp_employee_documents for insert to authenticated
-with check ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])) and uploaded_by = (select auth.uid()));
+with check (((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[]))) and uploaded_by = (select auth.uid()));
 create policy erp_employee_documents_update on public.erp_employee_documents for update to authenticated
-using ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])))
-with check ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
+using ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])))
+with check ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
 create policy erp_employee_documents_delete on public.erp_employee_documents for delete to authenticated
-using ((select private.has_company_role(company_id, array['owner','admin']::text[])));
+using ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin']::text[])));
 
 -- Emergency contacts
 create policy erp_emergency_contacts_read on public.erp_emergency_contacts for select to authenticated
@@ -377,23 +377,23 @@ using (
 create policy erp_shift_templates_read on public.erp_shift_templates for select to authenticated
 using ((select private.is_erp_super_admin()) or (select private.is_company_member(company_id)));
 create policy erp_shift_templates_insert on public.erp_shift_templates for insert to authenticated
-with check ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
+with check ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
 create policy erp_shift_templates_update on public.erp_shift_templates for update to authenticated
-using ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])))
-with check ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
+using ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])))
+with check ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
 create policy erp_shift_templates_delete on public.erp_shift_templates for delete to authenticated
-using ((select private.has_company_role(company_id, array['owner','admin']::text[])));
+using ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin']::text[])));
 
 -- Leave types and balances
 create policy erp_leave_types_read on public.erp_leave_types for select to authenticated
 using ((select private.is_erp_super_admin()) or (select private.is_company_member(company_id)));
 create policy erp_leave_types_insert on public.erp_leave_types for insert to authenticated
-with check ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
+with check ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
 create policy erp_leave_types_update on public.erp_leave_types for update to authenticated
-using ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])))
-with check ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
+using ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])))
+with check ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
 create policy erp_leave_types_delete on public.erp_leave_types for delete to authenticated
-using ((select private.has_company_role(company_id, array['owner','admin']::text[])));
+using ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin']::text[])));
 
 create policy erp_leave_balances_read on public.erp_leave_balances for select to authenticated
 using (
@@ -402,16 +402,16 @@ using (
   or exists (select 1 from public.employees e where e.id = employee_id and e.auth_user_id = (select auth.uid()))
 );
 create policy erp_leave_balances_insert on public.erp_leave_balances for insert to authenticated
-with check ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
+with check ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
 create policy erp_leave_balances_update on public.erp_leave_balances for update to authenticated
-using ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])))
-with check ((select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
+using ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])))
+with check ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr']::text[])));
 create policy erp_leave_balances_delete on public.erp_leave_balances for delete to authenticated
-using ((select private.has_company_role(company_id, array['owner','admin']::text[])));
+using ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin']::text[])));
 
 -- Audit log: company members can append only their own event; only privileged roles read it.
 create policy erp_audit_events_read on public.erp_audit_events for select to authenticated
-using ((select private.has_company_role(company_id, array['owner','admin','hr','accountant']::text[])));
+using ((select private.is_erp_super_admin()) or (select private.has_company_role(company_id, array['owner','admin','hr','accountant']::text[])));
 create policy erp_audit_events_insert on public.erp_audit_events for insert to authenticated
 with check (
   actor_user_id = (select auth.uid())
