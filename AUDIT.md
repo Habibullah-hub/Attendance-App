@@ -200,3 +200,326 @@ The catalog also reports `authenticated` has `TRUNCATE` on the `erp_finance_summ
 - Cross-company negative tests with two real authenticated tenants were not run.
 - No role-by-role API exploit test, backup restore, Android E2E, or production deployment test was performed.
 - No claim is made that the full ERP is production-ready.
+
+
+## B2. Exact live policy predicates (catalog snapshot)
+
+The table in section B is a readable summary. This appendix records the catalog expressions exactly as returned by `pg_policies`.
+
+### public.attendance — attendance own or scoped admin read
+- Roles: authenticated
+- Command: SELECT
+- USING: `((employee_id = ( SELECT current_employee_id() AS current_employee_id)) OR private.can_access_employee(employee_id))`
+- WITH CHECK: `(none)`
+
+### public.attendance — attendance scoped admin delete
+- Roles: authenticated
+- Command: DELETE
+- USING: `private.can_manage_employee(employee_id)`
+- WITH CHECK: `(none)`
+
+### public.attendance — attendance scoped admin insert
+- Roles: authenticated
+- Command: INSERT
+- USING: `(none)`
+- WITH CHECK: `private.can_manage_employee(employee_id)`
+
+### public.attendance — attendance scoped admin update
+- Roles: authenticated
+- Command: UPDATE
+- USING: `private.can_manage_employee(employee_id)`
+- WITH CHECK: `private.can_manage_employee(employee_id)`
+
+### public.audit_log — audit log super admin read
+- Roles: authenticated
+- Command: SELECT
+- USING: `private.is_erp_super_admin()`
+- WITH CHECK: `(none)`
+
+### public.employees — employees own or scoped admin read
+- Roles: authenticated
+- Command: SELECT
+- USING: `((auth_user_id = ( SELECT auth.uid() AS uid)) OR ((group_id IS NOT NULL) AND private.is_group_admin(group_id)))`
+- WITH CHECK: `(none)`
+
+### public.employees — employees scoped admin delete
+- Roles: authenticated
+- Command: DELETE
+- USING: `((group_id IS NOT NULL) AND private.is_group_admin(group_id))`
+- WITH CHECK: `(none)`
+
+### public.employees — employees scoped admin insert
+- Roles: authenticated
+- Command: INSERT
+- USING: `(none)`
+- WITH CHECK: `((group_id IS NOT NULL) AND private.is_group_admin(group_id))`
+
+### public.employees — employees scoped admin update
+- Roles: authenticated
+- Command: UPDATE
+- USING: `((group_id IS NOT NULL) AND private.is_group_admin(group_id))`
+- WITH CHECK: `((group_id IS NOT NULL) AND private.is_group_admin(group_id))`
+
+### public.erp_approvals — company admins decide approvals
+- Roles: authenticated
+- Command: UPDATE
+- USING: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'hr'::text, 'accountant'::text])`
+- WITH CHECK: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'hr'::text, 'accountant'::text])`
+
+### public.erp_approvals — company members create approvals
+- Roles: authenticated
+- Command: INSERT
+- USING: `(none)`
+- WITH CHECK: `(private.is_company_member(company_id) AND (requested_by = auth.uid()))`
+
+### public.erp_approvals — company members read approvals
+- Roles: authenticated
+- Command: SELECT
+- USING: `(private.is_company_member(company_id) AND ((requested_by = auth.uid()) OR (assigned_to = auth.uid()) OR private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text])))`
+- WITH CHECK: `(none)`
+
+### public.erp_branches — company admins manage branches
+- Roles: authenticated
+- Command: ALL
+- USING: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text])`
+- WITH CHECK: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text])`
+
+### public.erp_branches — company members read branches
+- Roles: authenticated
+- Command: SELECT
+- USING: `private.is_company_member(company_id)`
+- WITH CHECK: `(none)`
+
+### public.erp_companies — company admins update company
+- Roles: authenticated
+- Command: UPDATE
+- USING: `private.has_company_role(id, ARRAY['owner'::text, 'admin'::text])`
+- WITH CHECK: `private.has_company_role(id, ARRAY['owner'::text, 'admin'::text])`
+
+### public.erp_companies — company members read companies
+- Roles: authenticated
+- Command: SELECT
+- USING: `private.is_company_member(id)`
+- WITH CHECK: `(none)`
+
+### public.erp_companies — company owners delete company
+- Roles: authenticated
+- Command: DELETE
+- USING: `private.has_company_role(id, ARRAY['owner'::text])`
+- WITH CHECK: `(none)`
+
+### public.erp_companies — users create own company
+- Roles: authenticated
+- Command: INSERT
+- USING: `(none)`
+- WITH CHECK: `(created_by = auth.uid())`
+
+### public.erp_company_members — company members read memberships
+- Roles: authenticated
+- Command: SELECT
+- USING: `private.is_company_member(company_id)`
+- WITH CHECK: `(none)`
+
+### public.erp_company_members — company owners delete memberships
+- Roles: authenticated
+- Command: DELETE
+- USING: `(private.has_company_role(company_id, ARRAY['owner'::text]) OR (private.has_company_role(company_id, ARRAY['admin'::text]) AND (role <> ALL (ARRAY['owner'::text, 'admin'::text]))))`
+- WITH CHECK: `(none)`
+
+### public.erp_company_members — company owners insert memberships
+- Roles: authenticated
+- Command: INSERT
+- USING: `(none)`
+- WITH CHECK: `(private.has_company_role(company_id, ARRAY['owner'::text]) OR (private.has_company_role(company_id, ARRAY['admin'::text]) AND (role = ANY (ARRAY['hr'::text, 'accountant'::text, 'inventory_manager'::text, 'sales'::text, 'worker'::text, 'viewer'::text]))))`
+
+### public.erp_company_members — company owners update memberships
+- Roles: authenticated
+- Command: UPDATE
+- USING: `(private.has_company_role(company_id, ARRAY['owner'::text]) OR (private.has_company_role(company_id, ARRAY['admin'::text]) AND (role <> ALL (ARRAY['owner'::text, 'admin'::text]))))`
+- WITH CHECK: `(private.has_company_role(company_id, ARRAY['owner'::text]) OR (private.has_company_role(company_id, ARRAY['admin'::text]) AND (role = ANY (ARRAY['hr'::text, 'accountant'::text, 'inventory_manager'::text, 'sales'::text, 'worker'::text, 'viewer'::text]))))`
+
+### public.erp_customers — company members read customers
+- Roles: authenticated
+- Command: SELECT
+- USING: `private.is_company_member(company_id)`
+- WITH CHECK: `(none)`
+
+### public.erp_customers — sales roles manage customers
+- Roles: authenticated
+- Command: ALL
+- USING: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'sales'::text])`
+- WITH CHECK: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'sales'::text])`
+
+### public.erp_finance_transactions — finance role read transactions
+- Roles: authenticated
+- Command: SELECT
+- USING: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'accountant'::text])`
+- WITH CHECK: `(none)`
+
+### public.erp_finance_transactions — finance role write transactions
+- Roles: authenticated
+- Command: ALL
+- USING: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'accountant'::text])`
+- WITH CHECK: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'accountant'::text])`
+
+### public.erp_group_members — group members visible within group
+- Roles: authenticated
+- Command: SELECT
+- USING: `((user_id = ( SELECT auth.uid() AS uid)) OR private.is_erp_super_admin() OR private.is_group_admin(group_id))`
+- WITH CHECK: `(none)`
+
+### public.erp_groups — groups visible to members
+- Roles: authenticated
+- Command: SELECT
+- USING: `(private.is_erp_super_admin() OR (EXISTS ( SELECT 1 FROM erp_group_members m WHERE ((m.group_id = erp_groups.id) AND (m.user_id = ( SELECT auth.uid() AS uid))))))`
+- WITH CHECK: `(none)`
+
+### public.erp_inventory_products — company members read products
+- Roles: authenticated
+- Command: SELECT
+- USING: `private.is_company_member(company_id)`
+- WITH CHECK: `(none)`
+
+### public.erp_inventory_products — inventory roles manage products
+- Roles: authenticated
+- Command: ALL
+- USING: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'inventory_manager'::text])`
+- WITH CHECK: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'inventory_manager'::text])`
+
+### public.erp_leave_requests — company members read leave
+- Roles: authenticated
+- Command: SELECT
+- USING: `(private.is_company_member(company_id) AND ((requested_by = auth.uid()) OR private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'hr'::text])))`
+- WITH CHECK: `(none)`
+
+### public.erp_leave_requests — hr manage leave
+- Roles: authenticated
+- Command: UPDATE
+- USING: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'hr'::text])`
+- WITH CHECK: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'hr'::text])`
+
+### public.erp_leave_requests — members request leave
+- Roles: authenticated
+- Command: INSERT
+- USING: `(none)`
+- WITH CHECK: `(private.is_company_member(company_id) AND (requested_by = auth.uid()))`
+
+### public.erp_sales_invoice_items — company members read invoice items
+- Roles: authenticated
+- Command: SELECT
+- USING: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'sales'::text, 'accountant'::text])`
+- WITH CHECK: `(none)`
+
+### public.erp_sales_invoice_items — sales roles manage invoice items
+- Roles: authenticated
+- Command: ALL
+- USING: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'sales'::text])`
+- WITH CHECK: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'sales'::text])`
+
+### public.erp_sales_invoices — company members read invoices
+- Roles: authenticated
+- Command: SELECT
+- USING: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'sales'::text, 'accountant'::text])`
+- WITH CHECK: `(none)`
+
+### public.erp_sales_invoices — sales roles manage invoices
+- Roles: authenticated
+- Command: ALL
+- USING: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'sales'::text])`
+- WITH CHECK: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'sales'::text])`
+
+### public.erp_stock_movements — company members read stock
+- Roles: authenticated
+- Command: SELECT
+- USING: `private.is_company_member(company_id)`
+- WITH CHECK: `(none)`
+
+### public.erp_stock_movements — inventory roles manage stock
+- Roles: authenticated
+- Command: ALL
+- USING: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'inventory_manager'::text])`
+- WITH CHECK: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'inventory_manager'::text])`
+
+### public.erp_suppliers — company members read suppliers
+- Roles: authenticated
+- Command: SELECT
+- USING: `private.is_company_member(company_id)`
+- WITH CHECK: `(none)`
+
+### public.erp_suppliers — inventory roles manage suppliers
+- Roles: authenticated
+- Command: ALL
+- USING: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'inventory_manager'::text, 'accountant'::text])`
+- WITH CHECK: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'inventory_manager'::text, 'accountant'::text])`
+
+### public.erp_work_schedules — company members read schedules
+- Roles: authenticated
+- Command: SELECT
+- USING: `private.is_company_member(company_id)`
+- WITH CHECK: `(none)`
+
+### public.erp_work_schedules — hr manage schedules
+- Roles: authenticated
+- Command: ALL
+- USING: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'hr'::text])`
+- WITH CHECK: `private.has_company_role(company_id, ARRAY['owner'::text, 'admin'::text, 'hr'::text])`
+
+### public.overtime — overtime own or scoped admin read
+- Roles: authenticated
+- Command: SELECT
+- USING: `((employee_id = ( SELECT current_employee_id() AS current_employee_id)) OR private.can_access_employee(employee_id))`
+- WITH CHECK: `(none)`
+
+### public.overtime — overtime scoped admin delete
+- Roles: authenticated
+- Command: DELETE
+- USING: `private.can_manage_employee(employee_id)`
+- WITH CHECK: `(none)`
+
+### public.overtime — overtime scoped admin insert
+- Roles: authenticated
+- Command: INSERT
+- USING: `(none)`
+- WITH CHECK: `private.can_manage_employee(employee_id)`
+
+### public.overtime — overtime scoped admin update
+- Roles: authenticated
+- Command: UPDATE
+- USING: `private.can_manage_employee(employee_id)`
+- WITH CHECK: `private.can_manage_employee(employee_id)`
+
+### public.pay_rates — pay rates own or scoped admin read
+- Roles: authenticated
+- Command: SELECT
+- USING: `((employee_id = ( SELECT current_employee_id() AS current_employee_id)) OR private.can_access_employee(employee_id))`
+- WITH CHECK: `(none)`
+
+### public.pay_rates — pay rates scoped admin delete
+- Roles: authenticated
+- Command: DELETE
+- USING: `private.can_manage_employee(employee_id)`
+- WITH CHECK: `(none)`
+
+### public.pay_rates — pay rates scoped admin insert
+- Roles: authenticated
+- Command: INSERT
+- USING: `(none)`
+- WITH CHECK: `private.can_manage_employee(employee_id)`
+
+### public.pay_rates — pay rates scoped admin update
+- Roles: authenticated
+- Command: UPDATE
+- USING: `private.can_manage_employee(employee_id)`
+- WITH CHECK: `private.can_manage_employee(employee_id)`
+
+### public.syk_ambassador_feedback — Only ERP super admins can read ambassador feedback
+- Roles: authenticated
+- Command: SELECT
+- USING: `( SELECT private.is_erp_super_admin() AS is_erp_super_admin)`
+- WITH CHECK: `(none)`
+
+## B3. Finance view and CI follow-up results
+
+- `erp_finance_summary` has `reloptions = {security_invoker=true}`; view definition groups `erp_finance_transactions` by company/currency and sums income/expense. Exact current view row count: 0.
+- Direct privilege verification returned: authenticated TRUNCATE = true for attendance, employees, pay_rates and finance_transactions; anon SELECT on attendance = false.
+- GitHub Actions workflow run lookup for the audited feature commit returned an empty run list. This commit has no verified PR-triggered workflow run; CI is **not green/verified**.
