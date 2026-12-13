@@ -29,3 +29,6 @@
 
 ## Owner action required
 Approve or decline the proposed production permission-hardening change after seeing the exact SQL and impact. No other routine question is needed.
+
+
+Repository note: root contains `index.html` (139,386 bytes) and `Index.html` (1 byte). Review the case-sensitive duplicate; do not delete without owner approval.
