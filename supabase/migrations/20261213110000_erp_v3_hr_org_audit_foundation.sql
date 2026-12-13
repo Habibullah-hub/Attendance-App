@@ -6,6 +6,18 @@
 begin;
 
 -- Composite tenant keys let foreign keys enforce company ownership, not just the UI.
+
+-- Expand the company role vocabulary without changing any existing membership rows.
+-- Existing role values remain valid; new roles are available for phased UI/workflow rollout.
+alter table public.erp_company_members
+  drop constraint if exists erp_company_members_role_check;
+alter table public.erp_company_members
+  add constraint erp_company_members_role_check
+  check (role = any (array[
+    'owner','admin','manager','hr','accountant','inventory_manager',
+    'warehouse','sales','cashier','employee','worker','viewer','auditor'
+  ]::text[]));
+
 create unique index if not exists erp_branches_company_id_id_uidx
   on public.erp_branches(company_id, id);
 
@@ -355,21 +367,25 @@ using (
 );
 create policy erp_emergency_contacts_insert on public.erp_emergency_contacts for insert to authenticated
 with check (
-  (select private.has_company_role(company_id, array['owner','admin','hr']::text[]))
+  (select private.is_erp_super_admin())
+  or (select private.has_company_role(company_id, array['owner','admin','hr']::text[]))
   or exists (select 1 from public.employees e where e.id = employee_id and e.auth_user_id = (select auth.uid()))
 );
 create policy erp_emergency_contacts_update on public.erp_emergency_contacts for update to authenticated
 using (
-  (select private.has_company_role(company_id, array['owner','admin','hr']::text[]))
+  (select private.is_erp_super_admin())
+  or (select private.has_company_role(company_id, array['owner','admin','hr']::text[]))
   or exists (select 1 from public.employees e where e.id = employee_id and e.auth_user_id = (select auth.uid()))
 )
 with check (
-  (select private.has_company_role(company_id, array['owner','admin','hr']::text[]))
+  (select private.is_erp_super_admin())
+  or (select private.has_company_role(company_id, array['owner','admin','hr']::text[]))
   or exists (select 1 from public.employees e where e.id = employee_id and e.auth_user_id = (select auth.uid()))
 );
 create policy erp_emergency_contacts_delete on public.erp_emergency_contacts for delete to authenticated
 using (
-  (select private.has_company_role(company_id, array['owner','admin','hr']::text[]))
+  (select private.is_erp_super_admin())
+  or (select private.has_company_role(company_id, array['owner','admin','hr']::text[]))
   or exists (select 1 from public.employees e where e.id = employee_id and e.auth_user_id = (select auth.uid()))
 );
 
@@ -415,7 +431,7 @@ using ((select private.is_erp_super_admin()) or (select private.has_company_role
 create policy erp_audit_events_insert on public.erp_audit_events for insert to authenticated
 with check (
   actor_user_id = (select auth.uid())
-  and (select private.is_company_member(company_id))
+  and ((select private.is_company_member(company_id)) or (select private.is_erp_super_admin()))
 );
 
 commit;
