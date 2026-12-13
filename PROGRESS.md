@@ -9,12 +9,12 @@
 
 - [In Progress] Phase 0 — v4.0 operating controls and baseline audit
   - [x] Read current database catalog and table list
-  - [x] Capture exact row counts for 22 relations (21 base tables + 1 view; private admin table included)
+  - [x] Capture exact row counts for 22 base tables plus 1 view, including private admin table
   - [x] Inventory columns/types/nullability/defaults
   - [x] Inventory current RLS policies
   - [x] Inventory SECURITY DEFINER functions, search_path and EXECUTE grants
   - [x] Identify table grants and data-loss risks
-  - [ ] Inspect every GitHub Actions workflow and current CI runs (no workflow run found for feature commit)
+  - [x] Inspect recursive Git tree: no `.github/workflows/` directory or workflow files exist
   - [x] Verify finance view security_invoker and definition
   - [ ] Run real two-tenant isolation tests
   - [ ] Obtain owner approval before any production permission/migration change
@@ -36,9 +36,9 @@
 2. **CI status unknown:** checked `.github/workflows/ci.yml` path was not found; inspect full workflows directory and latest runs.
 3. **Staging cost gate:** no Supabase staging branch created; verify free alternative or exact price before any paid action.
 4. **Tenant test gap:** only one company/member currently exists; cross-tenant test needs two controlled test tenants/users.
-5. **CI:** workflow run lookups for the feature commit returned no runs for push or pull_request; CI is not verified green.
+5. **CI:** workflow run lookups for the feature commit returned no runs for push or pull_request; CI is not configured; no workflow files or runs exist.
 
 ## Next 3 tasks
-1. Inspect all repository workflows, current CI runs and existing tests; establish green/red status.
+1. Add a minimal GitHub Actions CI workflow on the feature branch (HTML/SQL/static checks only) and get its first run green before feature coding.
 2. Verify finance view and review SECURITY DEFINER functions/grants; document exact fixes.
 3. Present the TRUNCATE permission finding and request approval before any live grant change; meanwhile continue only safe read-only review.
