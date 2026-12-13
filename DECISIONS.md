@@ -11,3 +11,9 @@
 - **Context:** v4.0 §2 requires full database audit with no changes.
 - **Choice:** Perform catalog/row-count/RLS/grant/function inspection read-only and record findings in AUDIT.md.
 - **Rationale:** Establish current baseline and expose privilege risks before adding modules.
+
+## 2026-12-13 — Record critical TRUNCATE privilege exposure without changing production
+- **Context:** Read-only v4 audit found authenticated TRUNCATE grants on 20 of 21 public base tables, including legacy attendance, employees and pay_rates.
+- **Options considered:** Immediately revoke grants; leave them undocumented; document the issue and prepare a reviewed permission migration.
+- **Choice:** Document as CRITICAL and do not change live grants in the audit task.
+- **Rationale:** TRUNCATE bypasses RLS and could destroy whole tables. A permission change needs an explicit reviewed migration and test plan; v4 requires audit first and approval for irreversible/high-impact actions.
