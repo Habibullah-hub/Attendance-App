@@ -14,8 +14,8 @@
   - [x] Inventory current RLS policies
   - [x] Inventory SECURITY DEFINER functions, search_path and EXECUTE grants
   - [x] Identify table grants and data-loss risks
-  - [ ] Inspect every GitHub Actions workflow and current CI runs
-  - [ ] Verify finance view security_invoker and definition
+  - [ ] Inspect every GitHub Actions workflow and current CI runs (no workflow run found for feature commit)
+  - [x] Verify finance view security_invoker and definition
   - [ ] Run real two-tenant isolation tests
   - [ ] Obtain owner approval before any production permission/migration change
 - [In Progress] Phase 1 — secure organization/HR foundation
@@ -32,11 +32,11 @@
 - [Not Started] Phase 8 — Production deployment + evidence pack
 
 ## Blockers
-1. **Critical DB privilege risk:** authenticated has TRUNCATE on 19 public tables including attendance and payroll-related tables. RLS does not prevent TRUNCATE. No remediation applied; owner approval is required before changing live grants.
+1. **Critical DB privilege risk:** authenticated has TRUNCATE on 20 of 21 public base tables including attendance and payroll-related tables. RLS does not prevent TRUNCATE. No remediation applied; owner approval is required before changing live grants.
 2. **CI status unknown:** checked `.github/workflows/ci.yml` path was not found; inspect full workflows directory and latest runs.
 3. **Staging cost gate:** no Supabase staging branch created; verify free alternative or exact price before any paid action.
 4. **Tenant test gap:** only one company/member currently exists; cross-tenant test needs two controlled test tenants/users.
-5. **View verification:** `erp_finance_summary` has authenticated SELECT; security_invoker property and definition still need verification.
+5. **CI:** workflow run lookups for the feature commit returned no runs for push or pull_request; CI is not verified green.
 
 ## Next 3 tasks
 1. Inspect all repository workflows, current CI runs and existing tests; establish green/red status.
