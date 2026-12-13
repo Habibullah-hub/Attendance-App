@@ -206,6 +206,7 @@ as $$
 declare
   v_company_group uuid;
   v_employee_group uuid;
+  v_manager_group uuid;
 begin
   select c.legacy_group_id into v_company_group
   from public.erp_companies c where c.id = new.company_id;
@@ -217,13 +218,22 @@ begin
     raise exception 'Employee does not belong to the selected company workforce group'
       using errcode = '23514';
   end if;
+
+  if new.manager_employee_id is not null then
+    select e.group_id into v_manager_group
+    from public.employees e where e.id = new.manager_employee_id;
+    if v_manager_group is distinct from v_company_group then
+      raise exception 'Manager must belong to the same company workforce group'
+        using errcode = '23514';
+    end if;
+  end if;
   return new;
 end;
 $$;
 
 drop trigger if exists erp_employee_details_tenant_guard on public.erp_employee_details;
 create trigger erp_employee_details_tenant_guard
-before insert or update of company_id, employee_id on public.erp_employee_details
+before insert or update of company_id, employee_id, manager_employee_id on public.erp_employee_details
 for each row execute function private.erp_validate_employee_tenant();
 
 create or replace function private.erp_audit_chain_before_insert()
@@ -305,6 +315,57 @@ grant select, insert, update, delete on public.erp_departments, public.erp_teams
   public.erp_shift_templates, public.erp_leave_types, public.erp_leave_balances to authenticated;
 grant select, insert on public.erp_audit_events to authenticated;
 grant usage, select on sequence public.erp_audit_events_id_seq to authenticated;
+
+
+-- Expand membership administration to the new company role vocabulary.
+drop policy if exists "company members read memberships" on public.erp_company_members;
+create policy "company members read memberships" on public.erp_company_members
+for select to authenticated
+using ((select private.is_erp_super_admin()) or (select private.is_company_member(company_id)));
+
+drop policy if exists "company owners insert memberships" on public.erp_company_members;
+create policy "company owners insert memberships" on public.erp_company_members
+for insert to authenticated
+with check (
+  (select private.is_erp_super_admin())
+  or (select private.has_company_role(company_id, array['owner']::text[]))
+  or (
+    (select private.has_company_role(company_id, array['admin']::text[]))
+    and role = any(array['manager','hr','accountant','inventory_manager','warehouse','sales','cashier','employee','worker','viewer','auditor']::text[])
+  )
+);
+
+drop policy if exists "company owners update memberships" on public.erp_company_members;
+create policy "company owners update memberships" on public.erp_company_members
+for update to authenticated
+using (
+  (select private.is_erp_super_admin())
+  or (select private.has_company_role(company_id, array['owner']::text[]))
+  or (
+    (select private.has_company_role(company_id, array['admin']::text[]))
+    and role not in ('owner','admin')
+  )
+)
+with check (
+  (select private.is_erp_super_admin())
+  or (select private.has_company_role(company_id, array['owner']::text[]))
+  or (
+    (select private.has_company_role(company_id, array['admin']::text[]))
+    and role = any(array['manager','hr','accountant','inventory_manager','warehouse','sales','cashier','employee','worker','viewer','auditor']::text[])
+  )
+);
+
+drop policy if exists "company owners delete memberships" on public.erp_company_members;
+create policy "company owners delete memberships" on public.erp_company_members
+for delete to authenticated
+using (
+  (select private.is_erp_super_admin())
+  or (select private.has_company_role(company_id, array['owner']::text[]))
+  or (
+    (select private.has_company_role(company_id, array['admin']::text[]))
+    and role not in ('owner','admin')
+  )
+);
 
 -- Departments
 create policy erp_departments_read on public.erp_departments for select to authenticated
