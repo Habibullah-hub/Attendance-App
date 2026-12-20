@@ -112,7 +112,7 @@ $("attStatus").replaceChildren();
 const workerTypeLabels=lang==="ur"?{general:"عام مزدور",supervisor:"سپروائزر",master:"استاد / ماہر",electrician:"الیکٹریشن",plumber:"پلمبر",welder:"ویلڈر",mason:"مستری",driver:"ڈرائیور",other:"دیگر"}:{general:"General labour",supervisor:"Supervisor",master:"Master / Ustaad",electrician:"Electrician",plumber:"Plumber",welder:"Welder",mason:"Mason",driver:"Driver",other:"Other"};Array.from($("newWorkerType").options).forEach(o=>o.textContent=workerTypeLabels[o.value]||o.value);
 renderCalendar(monthAttendance,monthOvertime);
 }
-$("languageSelect").onchange=()=>{lang=$("languageSelect").value;localStorage.setItem("syk-duty-language",lang);applyLanguage();if(user)loadAll();};
+$("languageSelect").onchange=()=>{lang=$("languageSelect").value;localStorage.setItem("syk-duty-language",lang);applyLanguage();if(user){$("roleBadge").textContent=isSuperAdmin?"✦ "+(lang==="ur"?"سپر ایڈمن":"SUPER ADMIN"):isAdmin?"✦ "+(lang==="ur"?"گروپ ایڈمن":"GROUP ADMIN"):"● "+(lang==="ur"?"ورکر":"WORKER");$("roleText").textContent=isSuperAdmin?(lang==="ur"?"سپر ایڈمن — تمام گروپس":"Super Admin — all groups"):isAdmin?(lang==="ur"?"گروپ ایڈمن — صرف اپنا گروپ":"Group Admin — own group only"):(lang==="ur"?"ورکر اکاؤنٹ — صرف اپنا ریکارڈ":tr("roleWorker"));loadAll()}};
 let user=null,isAdmin=false,isSuperAdmin=false,groups=[],selectedGroup="all",employees=[],myEmployee=null,selectedMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1),monthAttendance=[],monthOvertime=[],monthPayroll=[],calendarEmployee="all";
 const now=new Date();const today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
 $("attDate").value=today;$("otDate").value=today;$("rateDate").value=today;
