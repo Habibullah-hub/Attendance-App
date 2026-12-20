@@ -1,5 +1,5 @@
 {
-  "name": "SYK Duty — Workforce & Payroll",
+  "name": "SYK Duty — Smart Workforce Management",
   "short_name": "SYK Duty",
   "description": "Smart Workforce, Attendance Calendar, Overtime and Payroll",
   "start_url": "./",
@@ -14,7 +14,7 @@
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
