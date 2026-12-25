@@ -130,7 +130,7 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
 
 async function continueAfterPrimaryAuth(){
  const {data:role,error:roleError}=await db.functions.invoke("admin-status",{body:{}});
- if(roleError||!role||typeof role.is_super_admin!=="boolean"){
+ if(roleError||!role){
   await db.auth.signOut();
   return msg("loginMsg",roleError?.message||"Your account role could not be verified. Access was blocked.");
  }
