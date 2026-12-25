@@ -155,7 +155,8 @@ async function continueAfterPrimaryAuth(){
     return;
    }
   }else{
-   for(const pending of (factors?.totp||[]).filter(x=>x.status==="unverified")){
+   const unfinished=allFactors.filter(x=>x.factor_type==="totp"&&x.status!=="verified");
+   for(const pending of unfinished){
     const {error:cleanupError}=await db.auth.mfa.unenroll({factorId:pending.id});
     if(cleanupError){await db.auth.signOut();return msg("loginMsg","An unfinished authenticator setup could not be safely reset. Access was blocked; contact the owner.");}
    }
