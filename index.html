@@ -171,7 +171,8 @@ async function continueAfterPrimaryAuth(){
     $("mfaTitle").textContent="Super Admin verification";$("mfaHelp").textContent="Enter the current 6-digit code from your existing authenticator.";
     $("mfaQr").classList.add("hidden");$("mfaSecret").textContent="";return;
    }
-   const setupFriendlyName="SYK Duty Admin "+new Date().toISOString().replace(/[^0-9]/g,"").slice(0,14);\n   const {data:enrolled,error:enrollError}=await db.auth.mfa.enroll({factorType:"totp",friendlyName:setupFriendlyName});
+   const setupFriendlyName="SYK Duty Admin "+new Date().toISOString().replace(/[^0-9]/g,"").slice(0,14);
+   const {data:enrolled,error:enrollError}=await db.auth.mfa.enroll({factorType:"totp",friendlyName:setupFriendlyName});
    if(enrollError){
     const duplicate=/friendly name.*already exists/i.test(enrollError.message||"");
     if(duplicate){
